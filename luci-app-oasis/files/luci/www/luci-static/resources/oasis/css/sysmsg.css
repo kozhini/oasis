@@ -17,7 +17,7 @@
 
 .add-button,
 .load-button {
-    background: linear-gradient(180deg, #2a84ff 0%, #0d6efd 100%);
+    background: linear-gradient(180deg, var(--primary-color-high, #2a84ff) 0%, var(--primary-color-medium, #0d6efd) 100%);
 }
 
 .update-button {
