@@ -1,11 +1,11 @@
 .oasis-setting-v2 {
     --oasis-setting-border: var(--border-color-medium, #d5d9df);
-    --oasis-setting-surface: var(--background-color-high, #ffffff);
-    --oasis-setting-surface-muted: var(--background-color-low, #f6f7f8);
-    --oasis-setting-primary: var(--primary-color-medium, #1564c0);
-    --oasis-setting-success: var(--success-color-medium, #198754);
-    --oasis-setting-warning: #9a6700;
-    --oasis-setting-error: var(--error-color-medium, #c62828);
+    --oasis-setting-surface: var(--background-color-high, var(--background-color-high, #ffffff));
+    --oasis-setting-surface-muted: var(--background-color-low, var(--background-color-low, #f6f7f8));
+    --oasis-setting-primary: var(--primary-color-medium, var(--primary-color-medium, #1564c0));
+    --oasis-setting-success: var(--success-color-medium, var(--success-color-medium, #198754));
+    --oasis-setting-warning: var(--warn-color-medium, #9a6700);
+    --oasis-setting-error: var(--error-color-medium, var(--error-color-medium, #c62828));
     --oasis-setting-focus: rgba(21, 100, 192, 0.18);
     max-width: 76rem;
 }
@@ -39,7 +39,7 @@
 .oasis-setting-v2__heading p,
 .oasis-setting-v2__section-heading p {
     margin: 0.35rem 0 0;
-    color: var(--text-color-medium, #5f6368);
+    color: var(--text-color-medium, var(--text-color-medium, #5f6368));
 }
 
 .oasis-setting-v2__badge,
@@ -161,7 +161,7 @@
 
 .oasis-setting-v2__panel-description {
     margin: 0 0 0.75rem;
-    color: var(--text-color-medium, #5f6368);
+    color: var(--text-color-medium, var(--text-color-medium, #5f6368));
     font-size: 0.875rem;
 }
 
@@ -185,7 +185,7 @@
 }
 
 .oasis-setting-v2__badge {
-    color: var(--on-success-color, #ffffff);
+    color: var(--on-success-color, var(--background-color-high, #ffffff));
     background: var(--oasis-setting-success);
 }
 
@@ -266,7 +266,7 @@
 }
 
 .oasis-setting-v2__field input[readonly] {
-    color: var(--text-color-medium, #5f6368);
+    color: var(--text-color-medium, var(--text-color-medium, #5f6368));
     background: var(--oasis-setting-surface-muted);
 }
 
@@ -313,7 +313,7 @@
     width: 0.9rem;
     height: 0.9rem;
     border-radius: 50%;
-    background: var(--oasis-setting-surface, #ffffff);
+    background: var(--oasis-setting-surface, var(--background-color-high, #ffffff));
     box-shadow: 0 0.05rem 0.15rem rgba(0, 0, 0, 0.25);
     content: "";
     transition: transform 0.15s ease;
@@ -372,7 +372,7 @@
 }
 
 .oasis-setting-v2__help {
-    color: var(--text-color-medium, #5f6368);
+    color: var(--text-color-medium, var(--text-color-medium, #5f6368));
 }
 
 .oasis-setting-v2__field-error {
@@ -384,7 +384,7 @@
     margin: 0;
     padding: 0.55rem 0.75rem;
     border-radius: 0.35rem;
-    color: var(--text-color-medium, #5f6368);
+    color: var(--text-color-medium, var(--text-color-medium, #5f6368));
     background: var(--oasis-setting-surface-muted);
 }
 
@@ -398,7 +398,7 @@
     padding: 2rem 1rem;
     border: 1px dashed var(--oasis-setting-border);
     border-radius: 0.6rem;
-    color: var(--text-color-medium, #5f6368);
+    color: var(--text-color-medium, var(--text-color-medium, #5f6368));
     text-align: center;
 }
 

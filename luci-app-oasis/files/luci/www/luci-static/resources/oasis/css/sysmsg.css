@@ -8,7 +8,7 @@
     width: 7.5rem;
     height: 2.5rem;
     line-height: 2.5rem;
-    color: #ffffff;
+    color: var(--background-color-high, #ffffff);
     border: none;
     border-radius: 10px;
     cursor: pointer;
@@ -17,20 +17,20 @@
 
 .add-button,
 .load-button {
-    background: linear-gradient(180deg, var(--primary-color-high, #2a84ff) 0%, var(--primary-color-medium, #0d6efd) 100%);
+    background: linear-gradient(180deg, var(--primary-color-high, var(--primary-color-medium, #2a84ff)) 0%, var(--primary-color-medium, var(--primary-color-medium, #0d6efd)) 100%);
 }
 
 .update-button {
-    background: linear-gradient(180deg, #ff5bbd 0%, #ff1493 100%);
+    background: linear-gradient(180deg, var(--warn-color-medium, #ff5bbd) 0%, var(--warn-color-medium, #ff1493) 100%);
 }
 
 .update-button.done {
-    background: linear-gradient(180deg, #ffd24d 0%, #ffbf00 100%);
-    color: #ffffff;
+    background: linear-gradient(180deg, var(--warn-color-medium, #ffd24d) 0%, var(--warn-color-medium, #ffbf00) 100%);
+    color: var(--background-color-high, #ffffff);
 }
 
 .delete-button {
-    background: linear-gradient(180deg, #9aa0a6 0%, #80868b 100%);
+    background: linear-gradient(180deg, var(--text-color-medium, #9aa0a6) 0%, var(--text-color-medium, #80868b) 100%);
     margin-left: 10px;
 }
 
@@ -44,7 +44,7 @@
 /* Layout */
 .section {
     margin-top: 12px;
-    border-bottom: 1px solid #bbbbbb;
+    border-bottom: 1px solid var(--border-color-medium, #bbbbbb);
     padding-bottom: 12px;
 }
 
@@ -55,7 +55,7 @@
 
 .input-text {
     padding: 8px 10px;
-    border: 1px solid var(--border-color-medium, #ccc);
+    border: 1px solid var(--border-color-medium, var(--border-color-medium, #ccc));
     border-radius: 8px;
 }
 
@@ -63,7 +63,7 @@
     margin-top: 10px;
     width: 100%;
     resize: none;
-    border: 1px solid var(--border-color-medium, #ddd);
+    border: 1px solid var(--border-color-medium, var(--border-color-medium, #ddd));
     border-radius: 10px;
     padding: 10px 12px;
     box-sizing: border-box;
@@ -81,8 +81,8 @@
 .toast {
     position: sticky;
     top: 8px;
-    background: #212529;
-    color: #fff;
+    background: var(--text-color-highest, #212529);
+    color: var(--background-color-high, #fff);
     padding: 10px 12px;
     border-radius: 8px;
     margin-bottom: 8px;
@@ -95,15 +95,15 @@
 }
 
 .toast.success {
-    background: var(--success-color-medium, #198754);
+    background: var(--success-color-medium, var(--success-color-medium, #198754));
 }
 
 .toast.error {
-    background: var(--error-color-medium, #dc3545);
+    background: var(--error-color-medium, var(--error-color-medium, #dc3545));
 }
 
 .toast.info {
-    background: var(--primary-color-medium, #0d6efd);
+    background: var(--primary-color-medium, var(--primary-color-medium, #0d6efd));
 }
 
 /* Confirm dialog */
@@ -121,7 +121,7 @@
 }
 
 .confirm-card {
-    background: var(--background-color-high, #ffffff);
+    background: var(--background-color-high, var(--background-color-high, #ffffff));
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
     padding: 18px 20px;
@@ -141,12 +141,12 @@
     width: 7.5rem;
     height: 2.5rem;
     line-height: 2.5rem;
-    color: #ffffff;
+    color: var(--background-color-high, #ffffff);
     border: none;
     border-radius: 10px;
     cursor: pointer;
     font-weight: 600;
-    background: linear-gradient(180deg, #6c757d 0%, #495057 100%);
+    background: linear-gradient(180deg, var(--text-color-medium, #6c757d) 0%, var(--text-color-high, #495057) 100%);
 }
 
 .confirm-card .form-actions {

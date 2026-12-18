@@ -7,8 +7,8 @@
 
 .chat-list-container {
     flex: 2;
-    background-color: var(--background-color-low, #f5f5f5);
-    border-right: 1px solid var(--border-color-medium, #ddd);
+    background-color: var(--background-color-low, var(--background-color-low, #f5f5f5));
+    border-right: 1px solid var(--border-color-medium, var(--border-color-medium, #ddd));
     border-radius: 8px 8px 8px 8px;
     overflow-y: auto;
     overflow-x: hidden;
@@ -18,7 +18,7 @@
 
 .sidebar-label {
     margin: 8px 0 4px 2px;
-    color: var(--text-color-medium, #666);
+    color: var(--text-color-medium, var(--text-color-medium, #666));
     font-size: 12px;
     font-weight: 600;
 }
@@ -30,12 +30,12 @@
 }
 
 .chat-list-container li {
-    color: var(--text-color-high, #444444);
+    color: var(--text-color-high, var(--text-color-highest, #444444));
     position: relative;
     display: flex;
     align-items: center;
     padding: 10px;
-    border-bottom: 1px solid var(--border-color-medium, #ddd);
+    border-bottom: 1px solid var(--border-color-medium, var(--border-color-medium, #ddd));
     cursor: pointer;
     transition: background-color 0.2s ease;
 }
@@ -48,11 +48,11 @@
 }
 
 .chat-list-container li:hover {
-    background-color: var(--background-color-medium, #d0d0d0);
+    background-color: var(--background-color-medium, var(--border-color-medium, #d0d0d0));
 }
 
 .chat-list-container li .delete-btn {
-    background-color: var(--error-color-medium, #ff4d4d);
+    background-color: var(--error-color-medium, var(--error-color-medium, #ff4d4d));
     color: white;
     border: none;
     border-radius: 4px;
@@ -63,7 +63,7 @@
 }
 
 .chat-list-container li .delete-btn:hover {
-    background-color: var(--error-color-medium, #ff1a1a);
+    background-color: var(--error-color-medium, var(--error-color-medium, #ff1a1a));
 }
 
 .oasis-hamburger-menu {
@@ -77,7 +77,7 @@
 
 .oasis-menu-btn {
     background: none;
-    color: var(--text-color-high, #555555);
+    color: var(--text-color-high, var(--text-color-highest, #555555));
     border: none;
     font-size: 18px;
     cursor: pointer;
@@ -86,15 +86,15 @@
 }
 
 .oasis-menu-btn:hover {
-    color: var(--primary-color-medium, #007bff);
+    color: var(--primary-color-medium, var(--primary-color-medium, #007bff));
 }
 
 .oasis-dropdown {
     display: none;
     position: absolute;
-    background-color: var(--background-color-high, #fff);
+    background-color: var(--background-color-high, var(--background-color-high, #fff));
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-    border: 1px solid var(--border-color-medium, #e6e6e6);
+    border: 1px solid var(--border-color-medium, var(--border-color-medium, #e6e6e6));
     border-radius: 10px;
     overflow: auto;
     z-index: 2000; /* above bottom sheet (1400) */
@@ -116,12 +116,12 @@
     font-size: 14px;
     transition: background-color 0.15s ease;
     box-sizing: border-box;
-    color: var(--text-color-highest, #222);
+    color: var(--text-color-highest, var(--text-color-highest, #222));
     border-radius: 8px;
 }
 
 .oasis-dropdown .oasis-menu-item:hover {
-    background-color: var(--background-color-low, #f2f4f8);
+    background-color: var(--background-color-low, var(--background-color-low, #f2f4f8));
 }
 
 .chat-config-container {
@@ -131,7 +131,7 @@
     display: flex;
     flex-direction: column;
     background-color: var(--background-color-high, white);
-    border: 1px solid var(--border-color-medium, #eee);
+    border: 1px solid var(--border-color-medium, var(--border-color-medium, #eee));
     border-radius: 8px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     margin-bottom: 10px;
@@ -139,13 +139,13 @@
 
 .chat-container {
     flex: 8;
-    color: var(--text-color-highest, #222222);
+    color: var(--text-color-highest, var(--text-color-highest, #222222));
     margin: 0 auto;
     display: flex;
     flex-direction: column;
     height: 85vh;
-    background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
-    border: 1px solid var(--border-color-medium, #eee);
+    background: linear-gradient(180deg, var(--background-color-high, #ffffff) 0%, var(--background-color-low, #fafafa) 100%);
+    border: 1px solid var(--border-color-medium, var(--border-color-medium, #eee));
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     overflow: hidden;
@@ -162,7 +162,7 @@
     -webkit-appearance: none;
     -moz-appearance: none;
     margin: 5px auto;
-    border: 1.5px solid var(--border-color-medium, #ccc);
+    border: 1.5px solid var(--border-color-medium, var(--border-color-medium, #ccc));
     border-radius: 8px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.1);
     cursor: pointer;
@@ -171,19 +171,19 @@
 }
 
 #ai-service-list:hover {
-    border-color: var(--primary-color-medium, #0078d4);
+    border-color: var(--primary-color-medium, var(--primary-color-medium, #0078d4));
     box-shadow: 0 4px 12px rgba(0, 120, 212, 0.2);
 }
 
 #ai-service-list:focus {
-    border-color: #005a9e;
+    border-color: var(--primary-color-medium, #005a9e);
     box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.3);
 }
 
 .chat-messages {
     flex: 1;
     overflow-y: auto;
-    border-bottom: 1px solid var(--border-color-medium, #eee);
+    border-bottom: 1px solid var(--border-color-medium, var(--border-color-medium, #eee));
     padding: 12px 16px;
     overflow-anchor: none; /* avoid jumpy auto-anchoring on mobile */
 }
@@ -223,7 +223,7 @@
 .message .message-text ol {
     margin: 8px 0;
     padding-left: 1.2em;
-    color: var(--text-color-highest, #222);
+    color: var(--text-color-highest, var(--text-color-highest, #222));
     list-style-position: outside;
 }
 .message .message-text ul { list-style: disc; }
@@ -245,28 +245,28 @@
     margin-top: 4px;
     text-align: right;
     font-size: 11px;
-    color: var(--text-color-low, #999);
+    color: var(--text-color-low, var(--text-color-medium, #999));
 }
 .message .message-text:hover .message-meta {
-    color: var(--text-color-medium, #666);
+    color: var(--text-color-medium, var(--text-color-medium, #666));
 }
 
 .message.sent .message-text {
-    background: #e6f4ff;
-    border: 1px solid #cfe7ff;
+    background: var(--background-color-low, #e6f4ff);
+    border: 1px solid var(--primary-color-low, #cfe7ff);
     align-self: flex-end;
     margin-left: auto;
     margin-right: 8px;
 }
 
 .message.received .message-text {
-    background: var(--background-color-high, #ffffff);
-    border: 1px solid #ebebeb;
+    background: var(--background-color-high, var(--background-color-high, #ffffff));
+    border: 1px solid var(--border-color-medium, #ebebeb);
     align-self: flex-start;
 }
 
 .message.oasis-system .message-text {
-    background-color: #f1f1f1;
+    background-color: var(--background-color-low, #f1f1f1);
     align-self: center;
     margin: auto;
     background-color: var(--background-color-high, white);
@@ -278,8 +278,8 @@
     display: flex;
     gap: 10px;
     padding: 10px;
-    border-top: 1px solid var(--border-color-medium, #eee);
-    background: var(--background-color-high, #fff);
+    border-top: 1px solid var(--border-color-medium, var(--border-color-medium, #eee));
+    background: var(--background-color-high, var(--background-color-high, #fff));
 }
 .chat-input.input-disabled {
     pointer-events: none;
@@ -294,7 +294,7 @@
     flex: 1;
     padding: 10px;
     border-radius: 4px;
-    border: 1px solid var(--border-color-medium, #ccc);
+    border: 1px solid var(--border-color-medium, var(--border-color-medium, #ccc));
 }
 
 #message-input {
@@ -304,7 +304,7 @@
     resize: none;
     overflow-y: auto;
     font-size: 1rem;
-    border: 1px solid var(--border-color-medium, #ddd);
+    border: 1px solid var(--border-color-medium, var(--border-color-medium, #ddd));
     border-radius: 10px;
     box-sizing: border-box;
     padding: 8px 12px;
@@ -356,7 +356,7 @@ textarea:focus-visible {
 #apply-button {
     padding: 10px 20px;
     margin-left: 10px;
-    background-color: var(--success-color-medium, #00bb7b);
+    background-color: var(--success-color-medium, var(--success-color-medium, #00bb7b));
     color: white;
     border: none;
     border-radius: 4px;
@@ -373,7 +373,7 @@ textarea:focus-visible {
     margin-left: 10px;
     width: 5rem;
     height: 2.5rem;
-    background: linear-gradient(180deg, var(--primary-color-high, #2a84ff) 0%, var(--primary-color-medium, #0d6efd) 100%);
+    background: linear-gradient(180deg, var(--primary-color-high, var(--primary-color-medium, #2a84ff)) 0%, var(--primary-color-medium, var(--primary-color-medium, #0d6efd)) 100%);
     color: white;
     border: none;
     border-radius: 10px;
@@ -394,8 +394,8 @@ textarea:focus-visible {
     padding: 0 14px;
     height: 2.5rem;
     width: 100%;
-    background: linear-gradient(180deg, var(--primary-color-high, #2a84ff) 0%, var(--primary-color-medium, #0d6efd) 100%);
-    color: #ffffff;
+    background: linear-gradient(180deg, var(--primary-color-high, var(--primary-color-medium, #2a84ff)) 0%, var(--primary-color-medium, var(--primary-color-medium, #0d6efd)) 100%);
+    color: var(--background-color-high, #ffffff);
     border: none;
     border-radius: 10px;
     cursor: pointer;
@@ -408,7 +408,7 @@ textarea:focus-visible {
     margin: 8px 0;
     width: 100%;
     height: 2.5rem;
-    background-color: var(--success-color-medium, #00c35f);
+    background-color: var(--success-color-medium, var(--success-color-medium, #00c35f));
     color: white;
     border: none;
     border-radius: 10px;
@@ -423,9 +423,9 @@ textarea:focus-visible {
     padding: 10px 20px;
     width: 50%;
     height: 3rem;
-    background-color: var(--background-color-high, #ffffff);
+    background-color: var(--background-color-high, var(--background-color-high, #ffffff));
     border: 1px solid var(--border-color-medium, #000000);
-    color: var(--text-color-highest, #333333);
+    color: var(--text-color-highest, var(--text-color-highest, #333333));
     border-radius: 4px;
     cursor: pointer;
 }
@@ -439,8 +439,8 @@ textarea:focus-visible {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background-color: #888;
-    color: #fff;
+    background-color: var(--text-color-medium, #888);
+    color: var(--background-color-high, #fff);
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -467,7 +467,7 @@ textarea:focus-visible {
     display: none;
     position: fixed;
     background-color: var(--background-color-high, white);
-    border: 1px solid var(--border-color-medium, #ccc);
+    border: 1px solid var(--border-color-medium, var(--border-color-medium, #ccc));
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0,0,0,.12);
     width: min(480px, calc(100vw - 32px));
@@ -480,7 +480,7 @@ textarea:focus-visible {
     display: none;
     position: fixed;
     background-color: var(--background-color-high, white);
-    border: 1px solid var(--border-color-medium, #ccc);
+    border: 1px solid var(--border-color-medium, var(--border-color-medium, #ccc));
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0,0,0,.12);
     width: min(480px, calc(100vw - 32px));
@@ -498,7 +498,7 @@ textarea:focus-visible {
     left: 50%;
     transform: translate(-50%, -50%);
     background-color: var(--background-color-high, white);
-    border: 1px solid var(--border-color-medium, #ccc);
+    border: 1px solid var(--border-color-medium, var(--border-color-medium, #ccc));
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     width: 400px;
@@ -527,7 +527,7 @@ textarea:focus-visible {
     margin: 16px 0;
     height: 10px;
     width: 100%;
-    background-color: var(--background-color-low, #eceff3);
+    background-color: var(--background-color-low, var(--background-color-low, #eceff3));
     border-radius: 6px;
     overflow: hidden;
     position: relative;
@@ -536,7 +536,7 @@ textarea:focus-visible {
 .progress-bar {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #0d6efd 0%, #6ea8fe 50%, #0d6efd 100%);
+    background: linear-gradient(90deg, var(--primary-color-medium, #0d6efd) 0%, var(--primary-color-medium, #6ea8fe) 50%, var(--primary-color-medium, #0d6efd) 100%);
     background-size: 200% 100%;
     transition: width .2s ease;
 }
@@ -549,7 +549,7 @@ textarea:focus-visible {
 .progress-info {
     margin-top: 6px;
     font-size: 12px;
-    color: var(--text-color-medium, #666);
+    color: var(--text-color-medium, var(--text-color-medium, #666));
 }
 
 #confirm-popup-pre {
@@ -574,8 +574,8 @@ textarea:focus-visible {
     height: 2rem;
     padding: 0 10px;
     border: none;
-    background: var(--background-color-low, #e9ecef);
-    color: var(--text-color-highest, #333);
+    background: var(--background-color-low, var(--background-color-low, #e9ecef));
+    color: var(--text-color-highest, var(--text-color-highest, #333));
     border-radius: 8px;
     cursor: pointer;
 }
@@ -584,7 +584,7 @@ textarea:focus-visible {
     margin-top: 20px;
     padding: 8px 16px;
     font-size: 14px;
-    background-color: var(--primary-color-high, #0056b3);
+    background-color: var(--primary-color-high, var(--primary-color-medium, #0056b3));
     color: white;
     border: none;
     border-radius: 5px;
@@ -592,7 +592,7 @@ textarea:focus-visible {
 }
 
 .close-applying-popup:hover {
-    background-color: var(--primary-color-medium, #007bff);
+    background-color: var(--primary-color-medium, var(--primary-color-medium, #007bff));
 }
 
 .typing-dots {
@@ -603,22 +603,22 @@ textarea:focus-visible {
 .typing-dots span {
     width: 4px;
     height: 4px;
-    background-color: #888;
+    background-color: var(--text-color-medium, #888);
     border-radius: 50%;
     animation: wave 1.5s infinite ease-in-out;
 }
 .typing-text {
     margin-left: 8px;
-    color: #888;
+    color: var(--text-color-medium, #888);
     font-size: 12px;
 }
 
 .thinking-panel {
     margin-bottom: 8px;
     padding: 8px 10px;
-    border: 1px solid #d8dee8;
-    background: #f6f7f9;
-    color: #667085;
+    border: 1px solid var(--border-color-medium, #d8dee8);
+    background: var(--background-color-low, #f6f7f9);
+    color: var(--text-color-medium, #667085);
     font-size: 12px;
     line-height: 1.5;
     max-height: 12rem;
@@ -628,7 +628,7 @@ textarea:focus-visible {
 
 .thinking-label {
     margin-bottom: 4px;
-    color: #475467;
+    color: var(--text-color-medium, #475467);
     font-size: 11px;
     font-weight: 600;
 }
@@ -654,8 +654,8 @@ textarea:focus-visible {
 
     .smp-chat-hamburger-menu > li {
         cursor: pointer;
-        background-color: #333;
-        color: #fff;
+        background-color: var(--text-color-highest, #333);
+        color: var(--background-color-high, #fff);
         padding: 10px 20px;
         text-align: center;
     }
@@ -667,13 +667,13 @@ textarea:focus-visible {
         padding: 0;
         max-height: 30vh;
         overflow-y: auto;
-        background-color: #444;
+        background-color: var(--text-color-highest, #444);
         box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
     }
 
     #smp-chat-item-dropdown  li {
         padding: 10px 20px;
-        color: #fff;
+        color: var(--background-color-high, #fff);
         position: relative;
         display: flex;
         justify-content: space-between;
@@ -684,24 +684,24 @@ textarea:focus-visible {
 
     #smp-chat-item-dropdown li.smp-field {
         display: block;
-        color: #fff;
+        color: var(--background-color-high, #fff);
     }
     #smp-chat-item-dropdown li.smp-field .sidebar-label {
-        color: #ddd;
+        color: var(--border-color-medium, #ddd);
         margin: 6px 0 4px 2px;
     }
     #smp-chat-item-dropdown li.smp-field select {
         width: 100%;
         box-sizing: border-box;
-        background: var(--background-color-high, #ffffff);
-        color: var(--text-color-highest, #222);
-        border: 1px solid var(--border-color-medium, #ccc);
+        background: var(--background-color-high, var(--background-color-high, #ffffff));
+        color: var(--text-color-highest, var(--text-color-highest, #222));
+        border: 1px solid var(--border-color-medium, var(--border-color-medium, #ccc));
         border-radius: 6px;
         padding: 6px 8px;
     }
 
     #smp-chat-item-dropdown  li:hover {
-        background-color: #555;
+        background-color: var(--text-color-highest, #555);
     }
 
     #smp-import-button {
@@ -711,7 +711,7 @@ textarea:focus-visible {
         padding: 2px;
         height: 2rem;
         width: 100%;
-        background-color: var(--primary-color-medium, #007bff);
+        background-color: var(--primary-color-medium, var(--primary-color-medium, #007bff));
         color: white;
         cursor: pointer;
     }
@@ -761,7 +761,7 @@ textarea:focus-visible {
     
     .oasis-menu-btn {
         background: none;
-        color: var(--text-color-high, #555555);
+        color: var(--text-color-high, var(--text-color-highest, #555555));
         border: none;
         font-size: 18px;
         cursor: pointer;
@@ -770,7 +770,7 @@ textarea:focus-visible {
     }
     
     .oasis-menu-btn:hover {
-        color: var(--primary-color-medium, #007bff);
+        color: var(--primary-color-medium, var(--primary-color-medium, #007bff));
     }
 
     .oasis-dropdown {
@@ -779,7 +779,7 @@ textarea:focus-visible {
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        background-color: var(--background-color-high, #fff);
+        background-color: var(--background-color-high, var(--background-color-high, #fff));
         box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
         border-radius: 4px;
         overflow: hidden;
@@ -800,7 +800,7 @@ textarea:focus-visible {
         font-size: 14px;
         transition: background-color 0.2s ease;
         box-sizing: border-box;
-        color: var(--text-color-highest, #222); /* match desktop */
+        color: var(--text-color-highest, var(--text-color-highest, #222)); /* match desktop */
     }
     
     .oasis-dropdown .oasis-menu-item:hover {
@@ -816,7 +816,7 @@ textarea:focus-visible {
         height: 5.0rem;
         width : 100%;
         font-size: 1rem;
-        border: 1px solid var(--border-color-medium, #ccc);
+        border: 1px solid var(--border-color-medium, var(--border-color-medium, #ccc));
         border-radius: 4px;
         box-sizing: border-box;
     }
@@ -830,9 +830,9 @@ textarea:focus-visible {
         padding: 10px 20px;
         width: 50%;
         height: 3rem;
-        background-color: var(--background-color-high, #ffffff);
+        background-color: var(--background-color-high, var(--background-color-high, #ffffff));
         border: 1px solid var(--border-color-medium, #000000);
-        color: var(--text-color-highest, #333333);
+        color: var(--text-color-highest, var(--text-color-highest, #333333));
         border-radius: 4px;
         cursor: pointer;
     }
@@ -841,8 +841,8 @@ textarea:focus-visible {
         width: 100%;
         padding: 2px;
         height: 2rem;
-        background-color: var(--success-color-medium, #00e608);
-        color: #ffffff;
+        background-color: var(--success-color-medium, var(--success-color-medium, #00e608));
+        color: var(--background-color-high, #ffffff);
     }
 
     #new-button {
@@ -869,12 +869,12 @@ textarea:focus-visible {
 
     .send-icon {
         display: inline;
-        color: var(--primary-color-medium, #007bff);
+        color: var(--primary-color-medium, var(--primary-color-medium, #007bff));
     }
     
     .oasis-menu-btn {
         background: none;
-        color: #ffffff;
+        color: var(--background-color-high, #ffffff);
         border: none;
         font-size: 18px;
         cursor: pointer;
@@ -891,7 +891,7 @@ textarea:focus-visible {
 .mobile-fab {
     border: none;
     background: transparent;
-    color: #0d6efd;
+    color: var(--primary-color-medium, #0d6efd);
     display: none;
 }
 .mobile-bottom-sheet {
@@ -899,7 +899,7 @@ textarea:focus-visible {
     left: 10px; right: 10px; bottom: -60vh;
     height: 60vh;
     max-height: calc(100vh - 20px);
-    background: var(--background-color-high, #fff);
+    background: var(--background-color-high, var(--background-color-high, #fff));
     border-radius: 12px 12px 0 0;
     box-shadow: 0 -8px 20px rgba(0,0,0,.12);
     transition: bottom .25s ease;
@@ -917,7 +917,7 @@ textarea:focus-visible {
 /* show toggle only on small screens */
 .sheet-handle {
     width: 36px; height: 4px; border-radius: 2px;
-    background: var(--background-color-medium, #ccc); margin: 0 auto 8px;
+    background: var(--background-color-medium, var(--border-color-medium, #ccc)); margin: 0 auto 8px;
 }
 .sheet-actions { margin-top: 12px; display: flex; justify-content: flex-end; }
 
@@ -936,31 +936,31 @@ textarea:focus-visible {
     list-style: none;
     margin: 10px 0 0 0;
     padding: 0;
-    border: 1px solid #e6e9ef;
+    border: 1px solid var(--border-color-medium, #e6e9ef);
     border-radius: 8px;
-    background: #fafbfc;
+    background: var(--background-color-low, #fafbfc);
 }
 .mobile-bottom-sheet #mb-chat-list li {
     display: flex;
     align-items: center;
     gap: 8px;
     padding: 10px 12px;
-    border-bottom: 1px solid #eef1f6;
+    border-bottom: 1px solid var(--border-color-medium, #eef1f6);
     cursor: pointer;
     position: relative;
 }
 .mobile-bottom-sheet #mb-chat-list li:last-child { border-bottom: none; }
-.mobile-bottom-sheet #mb-chat-list li:hover { background: #f2f5fa; }
+.mobile-bottom-sheet #mb-chat-list li:hover { background: var(--background-color-low, #f2f5fa); }
 .mobile-bottom-sheet #mb-chat-list li span {
     flex: 1 1 auto;
-    color: var(--text-color-highest, #222);
+    color: var(--text-color-highest, var(--text-color-highest, #222));
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
 }
 /* Show kebab menu inside bottom sheet history */
 .mobile-bottom-sheet #mb-chat-list .oasis-hamburger-menu { display: inline-flex; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); }
-.mobile-bottom-sheet #mb-chat-list .oasis-menu-btn { color: var(--text-color-high, #555555); }
+.mobile-bottom-sheet #mb-chat-list .oasis-menu-btn { color: var(--text-color-high, var(--text-color-highest, #555555)); }
 
 /* Import button inside bottom sheet */
 .mobile-bottom-sheet #smp-import-button {
@@ -970,8 +970,8 @@ textarea:focus-visible {
     padding: 6px;
     height: 2.2rem;
     width: 100%;
-    background-color: var(--primary-color-medium, #0d6efd);
-    color: #ffffff;
+    background-color: var(--primary-color-medium, var(--primary-color-medium, #0d6efd));
+    color: var(--background-color-high, #ffffff);
     border-radius: 8px;
     margin-bottom: 8px;
 }
@@ -983,12 +983,12 @@ textarea:focus-visible {
 .oasis-dropdown .oasis-menu-item {
     font-weight: 500;
 }
-.oasis-dropdown .oasis-menu-item[data-action="delete"] { color: #b42318; }
-.oasis-dropdown .oasis-menu-item[data-action="delete"]:hover { background: #fee4e2; }
+.oasis-dropdown .oasis-menu-item[data-action="delete"] { color: var(--error-color-medium, #b42318); }
+.oasis-dropdown .oasis-menu-item[data-action="delete"]:hover { background: var(--error-color-low, #fee4e2); }
 
 .console-command-color {
-    background-color: #333333;
-    color: #ffffff;
+    background-color: var(--text-color-highest, #333333);
+    color: var(--background-color-high, #ffffff);
 }
 
 /* One outer bubble; its text and tool groups are appended in receive order. */
@@ -1026,13 +1026,13 @@ textarea:focus-visible {
 
 .turn-execution,
 .turn-pending {
-    color: #667085;
+    color: var(--text-color-medium, #667085);
     font-size: 12px;
 }
 
 .tool-activity-title {
     font-weight: 600;
-    color: var(--text-color-high, #555);
+    color: var(--text-color-high, var(--text-color-highest, #555));
     margin-bottom: 8px;
 }
 
@@ -1045,9 +1045,9 @@ textarea:focus-visible {
     padding: 7px 10px;
     margin: 0 0 6px;
     border-radius: 8px;
-    background: #fff7eb;
-    border: 1px solid #ffd8a8;
-    color: #7a4e00;
+    background: var(--warn-color-low, #fff7eb);
+    border: 1px solid var(--warn-color-medium, #ffd8a8);
+    color: var(--warn-color-medium, #7a4e00);
 }
 
 .message .message-text .tool-call:last-child {
@@ -1056,9 +1056,9 @@ textarea:focus-visible {
 
 .message .message-text .tool-call-management {
     padding: 7px 10px;
-    background: #fdf2f8;
-    border-color: #fbcfe8;
-    color: #9d174d;
+    background: var(--warn-color-low, #fdf2f8);
+    border-color: var(--warn-color-medium, #fbcfe8);
+    color: var(--warn-color-medium, #9d174d);
 }
 
 .tool-call-header {
@@ -1078,18 +1078,18 @@ textarea:focus-visible {
     padding: 1px 6px;
     border-radius: 6px;
     font-size: 12px;
-    background: #f1f5f9;
-    color: #475569;
+    background: var(--background-color-low, #f1f5f9);
+    color: var(--text-color-high, #475569);
 }
 
 .tool-call-success {
-    background: #dcfce7;
-    color: #166534;
+    background: var(--success-color-low, #dcfce7);
+    color: var(--success-color-medium, #166534);
 }
 
 .tool-call-failed {
-    background: #fee2e2;
-    color: #991b1b;
+    background: var(--error-color-low, #fee2e2);
+    color: var(--error-color-medium, #991b1b);
 }
 
 .tool-call-name,
@@ -1108,17 +1108,17 @@ textarea:focus-visible {
     margin: 0;
     padding: 2px 6px;
     border-radius: 4px;
-    background: #333333;
-    color: #ffffff;
+    background: var(--text-color-highest, #333333);
+    color: var(--background-color-high, #ffffff);
 }
 
 .tool-call-notice {
     margin-top: 8px;
     padding: 8px 10px;
     border-radius: 6px;
-    border: 1px solid #81c784;
-    background: #f1f8f2;
-    color: #233b29;
+    border: 1px solid var(--success-color-medium, #81c784);
+    background: var(--success-color-low, #f1f8f2);
+    color: var(--text-color-high, #233b29);
     overflow-wrap: anywhere;
 }
 
@@ -1128,9 +1128,9 @@ textarea:focus-visible {
     padding: 6px 10px;
     margin-bottom: 6px;
     border-radius: 10px;
-    background: #ffecec;
-    border: 1px solid #ffb3b3;
-    color: #8a1f1f;
+    background: var(--error-color-low, #ffecec);
+    border: 1px solid var(--error-color-medium, #ffb3b3);
+    color: var(--error-color-medium, #8a1f1f);
     font-weight: 600;
     white-space: pre-wrap;
 }
@@ -1146,7 +1146,7 @@ textarea:focus-visible {
 .message-text h4,
 .message-text h5,
 .message-text h6 {
-    color: #6495ED;
+    color: var(--primary-color-medium, #6495ED);
     margin: 4px 0 2px;
     line-height: 1.25;
 }
@@ -1157,7 +1157,7 @@ textarea:focus-visible {
 }
 
 .message-text a {
-    color: #0d6efd;
+    color: var(--primary-color-medium, #0d6efd);
     text-decoration: none;
 }
 .message-text a:hover {
@@ -1167,18 +1167,18 @@ textarea:focus-visible {
 .message-text blockquote {
     margin: 6px 0;
     padding: 6px 10px;
-    border-left: 3px solid #cfe7ff;
-    background: #f7fbff;
-    color: var(--text-color-high, #444);
+    border-left: 3px solid var(--primary-color-low, #cfe7ff);
+    background: var(--background-color-low, #f7fbff);
+    color: var(--text-color-high, var(--text-color-highest, #444));
 }
 
 .inline-code {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-    background: #f6f8fa;
-    border: 1px solid #e1e4e8;
+    background: var(--background-color-low, #f6f8fa);
+    border: 1px solid var(--border-color-medium, #e1e4e8);
     border-radius: 4px;
     padding: 0 .25em;
-    color: #24292e;
+    color: var(--text-color-highest, #24292e);
 }
 
 pre {
@@ -1209,7 +1209,7 @@ pre {
 }
 
 .export-popup h3, .rename-popup h3 {
-    color: var(--text-color-highest, #333333);
+    color: var(--text-color-highest, var(--text-color-highest, #333333));
 }
 
 .export-popup-overlay, .rename-popup-overlay {
@@ -1255,51 +1255,51 @@ pre {
 
 #rename-line-box {
     width: 100%;
-    background-color: #333333;
+    background-color: var(--text-color-highest, #333333);
     color: white;
 }
 
 #finalize {
-    background-color: var(--success-color-medium, #00e608);
+    background-color: var(--success-color-medium, var(--success-color-medium, #00e608));
     color: white;
 }
 
 #json-export, #text-export, #rename, #ask, #rollback {
-    background-color: var(--primary-color-medium, #007bff);
+    background-color: var(--primary-color-medium, var(--primary-color-medium, #007bff));
     color: white;
 }
 
 #apply, #apply-shutdown {
-    background-color: #ff1493;
+    background-color: var(--warn-color-medium, #ff1493);
     color: white; 
     margin: 10px;
 }
 
 #finalize:hover {
-    background-color: var(--success-color-medium, #00cc06);
+    background-color: var(--success-color-medium, var(--success-color-medium, #00cc06));
 }
 
 #json-export:hover, #text-export:hover, #rename:hover, #ask:hover, #rollback:hover {
-    background-color: var(--primary-color-high, #0056b3);
+    background-color: var(--primary-color-high, var(--primary-color-medium, #0056b3));
 }
 
 #apply:hover, #apply-shutdown:hover {
-    background-color: #ff69b4;
+    background-color: var(--warn-color-medium, #ff69b4);
 }
 
 #export-cancel, #rename-cancel, #uci-cancel {
-    background-color: #9099A2;
+    background-color: var(--text-color-medium, #9099A2);
     color: white;
 }
 
 #export-cancel:hover, #rename-cancel:hover, #uci-cancel:hover {
-    background-color: #7A828C;
+    background-color: var(--text-color-medium, #7A828C);
 }
 
 /* User-only message bubble */
 .oasis-user-only .message-text {
-    background: linear-gradient(180deg, #e8f5e9 0%, #c8e6c9 100%);
-    border: 1px solid #81C784;
+    background: linear-gradient(180deg, var(--success-color-low, #e8f5e9) 0%, var(--success-color-low, #c8e6c9) 100%);
+    border: 1px solid var(--success-color-medium, #81C784);
 }
 
 /* Title inside user-only message bubble */
@@ -1308,8 +1308,8 @@ pre {
     font-size: 13px;
     letter-spacing: .2px;
     margin-bottom: 6px;
-    color: #388E3C;
-    border-bottom: 1px dashed #81C784;
+    color: var(--success-color-medium, #388E3C);
+    border-bottom: 1px dashed var(--success-color-medium, #81C784);
     padding-bottom: 2px;
 }
 
@@ -1341,7 +1341,7 @@ pre {
   height: 44px;
   border-radius: 50%;
   background: rgba(0,0,0,0.6);
-  color: #fff;
+  color: var(--background-color-high, #fff);
   border: none;
   display: grid;
   place-items: center;
@@ -1379,7 +1379,7 @@ pre {
   min-width: 240px;
   max-width: 72vw;
   background: linear-gradient(180deg, rgba(30,30,30,0.86), rgba(22,22,22,0.9));
-  color: #fff;
+  color: var(--background-color-high, #fff);
   border-radius: 14px;
   padding: 16px 18px;
   box-shadow: 0 10px 32px rgba(0,0,0,0.40), 0 2px 0 rgba(255,255,255,0.03) inset;
@@ -1432,15 +1432,15 @@ pre {
 
 /* Restart Service popup buttons */
 .uci-popup .btn-restart {
-  background: var(--primary-color-medium, #1976d2);
-  color: #fff;
+  background: var(--primary-color-medium, var(--primary-color-medium, #1976d2));
+  color: var(--background-color-high, #fff);
   border: none;
   padding: 8px 14px;
   border-radius: 6px;
   cursor: pointer;
 }
 
-.uci-popup .btn-restart:hover { background: var(--primary-color-high, #1565c0); }
+.uci-popup .btn-restart:hover { background: var(--primary-color-high, var(--primary-color-medium, #1565c0)); }
 
 .uci-popup .btn-restart:disabled {
   background: var(--primary-color-low, #6ea8de);
@@ -1465,37 +1465,37 @@ pre {
   border-collapse: separate;
   border-spacing: 0;
   margin: 8px 0;
-  background: var(--background-color-high, #fff);
-  border: 1px solid #e6e9ef;
+  background: var(--background-color-high, var(--background-color-high, #fff));
+  border: 1px solid var(--border-color-medium, #e6e9ef);
   border-radius: 8px;
 }
 
 .md-table thead th {
-  background: #f6f8fa;
-  color: var(--text-color-highest, #222);
+  background: var(--background-color-low, #f6f8fa);
+  color: var(--text-color-highest, var(--text-color-highest, #222));
   font-weight: 600;
   padding: 10px 12px;
-  border-bottom: 1px solid #eaeef4;
+  border-bottom: 1px solid var(--border-color-medium, #eaeef4);
 }
 
 .md-table th,
 .md-table td {
   padding: 10px 12px;
   font-size: 0.95em;
-  color: var(--text-color-highest, #222);
+  color: var(--text-color-highest, var(--text-color-highest, #222));
   vertical-align: top;
   white-space: nowrap;
   overflow-wrap: normal;
   word-break: normal;
-  border-bottom: 1px solid #eef1f6;
+  border-bottom: 1px solid var(--border-color-medium, #eef1f6);
 }
 
 .md-table tbody tr:nth-child(odd) td {
-  background: #fafbfc;
+  background: var(--background-color-low, #fafbfc);
 }
 
 .md-table tbody tr:hover td {
-  background: #f2f5fa;
+  background: var(--background-color-low, #f2f5fa);
 }
 
 .md-table tbody tr:last-child td {
@@ -1519,10 +1519,10 @@ pre {
   overflow: auto;
   margin: auto;
   padding: 20px;
-  border: 1px solid #d9e0ea;
+  border: 1px solid var(--border-color-medium, #d9e0ea);
   border-radius: 10px;
-  color: #1f2937;
-  background: var(--background-color-high, #fff);
+  color: var(--text-color-highest, #1f2937);
+  background: var(--background-color-high, var(--background-color-high, #fff));
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.26);
 }
 
@@ -1581,9 +1581,9 @@ pre {
   overflow: auto;
   box-sizing: border-box;
   padding: 18px;
-  border: 1px solid #d9e0ea;
+  border: 1px solid var(--border-color-medium, #d9e0ea);
   border-radius: 10px;
-  background: var(--background-color-high, #fff);
+  background: var(--background-color-high, var(--background-color-high, #fff));
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.26);
 }
 
@@ -1597,13 +1597,13 @@ pre {
 
 .oasis-wifi-modal__heading h2 {
   margin: 0;
-  color: #1f2937;
+  color: var(--text-color-highest, #1f2937);
   font-size: 1.25rem;
 }
 
 .oasis-wifi-modal__heading p {
   margin: 6px 0 0;
-  color: #5c6675;
+  color: var(--text-color-medium, #5c6675);
   font-size: 0.9rem;
 }
 
@@ -1624,7 +1624,7 @@ pre {
 .oasis-wifi-modal__close:hover,
 .oasis-wifi-modal__close:focus {
   color: var(--text-color-highest, #111827);
-  background: var(--background-color-low, #edf1f6);
+  background: var(--background-color-low, var(--background-color-low, #edf1f6));
 }
 
 .oasis-wifi-modal__content {
@@ -1634,9 +1634,9 @@ pre {
 
 .oasis-wifi-card {
   padding: 14px;
-  border: 1px solid #dce3ec;
+  border: 1px solid var(--border-color-medium, #dce3ec);
   border-radius: 8px;
-  background: #fbfcfe;
+  background: var(--background-color-low, #fbfcfe);
 }
 
 .oasis-wifi-card__heading {
@@ -1649,7 +1649,7 @@ pre {
 .oasis-wifi-card__title {
   min-width: 0;
   margin: 0;
-  color: #263447;
+  color: var(--text-color-highest, #263447);
   font-size: 1rem;
   overflow-wrap: anywhere;
 }
@@ -1670,20 +1670,20 @@ pre {
 }
 
 .oasis-wifi-band-badge--2g {
-  color: #166534;
-  border-color: #86efac;
-  background: #eaf7ef;
+  color: var(--success-color-medium, #166534);
+  border-color: var(--success-color-medium, #86efac);
+  background: var(--success-color-low, #eaf7ef);
 }
 
 .oasis-wifi-band-badge--5g {
-  color: #1d4ed8;
-  border-color: #93c5fd;
-  background: #edf4ff;
+  color: var(--primary-color-medium, #1d4ed8);
+  border-color: var(--primary-color-low, #93c5fd);
+  background: var(--background-color-low, #edf4ff);
 }
 
 .oasis-wifi-card__note {
   margin: -4px 0 10px;
-  color: #64748b;
+  color: var(--text-color-medium, #64748b);
   font-size: 0.84rem;
 }
 
@@ -1716,31 +1716,31 @@ pre {
   min-height: 34px;
   box-sizing: border-box;
   padding: 6px 8px;
-  border: 1px solid #bfc9d7;
+  border: 1px solid var(--border-color-medium, #bfc9d7);
   border-radius: 5px;
-  color: #1f2937;
-  background: var(--background-color-high, #fff);
+  color: var(--text-color-highest, #1f2937);
+  background: var(--background-color-high, var(--background-color-high, #fff));
 }
 
 .oasis-wifi-field input:focus,
 .oasis-wifi-field select:focus {
-  border-color: #2c7bd0;
+  border-color: var(--primary-color-medium, #2c7bd0);
   outline: 2px solid rgba(44, 123, 208, 0.18);
 }
 
 .oasis-wifi-field small {
-  color: #687486;
+  color: var(--text-color-medium, #687486);
   font-size: 0.8rem;
 }
 
 .oasis-wifi-field--error input,
 .oasis-wifi-field--error select {
-  border-color: #c0392b;
+  border-color: var(--error-color-medium, #c0392b);
 }
 
 .oasis-wifi-card--unsupported {
-  border-color: #e4bb65;
-  background: #fffaf0;
+  border-color: var(--warn-color-medium, #e4bb65);
+  background: var(--warn-color-low, #fffaf0);
 }
 
 .oasis-wifi-modal__status {
@@ -1749,11 +1749,11 @@ pre {
 }
 
 .oasis-wifi-modal__status--error {
-  color: #b42318;
+  color: var(--error-color-medium, #b42318);
 }
 
 .oasis-wifi-modal__status--success {
-  color: #067647;
+  color: var(--success-color-medium, #067647);
 }
 
 .oasis-wifi-modal__actions {
@@ -1786,9 +1786,9 @@ pre {
 
 /* A single shared control remains visible above the composer on all screens. */
 .agent-mode-control { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; padding:4px 0 8px; font-size:12px; }
-#agent-mode-switch { border: 1px solid #64748b; border-radius: 16px; padding:5px 12px; background: #475569; color: #fff; cursor:pointer; white-space:nowrap; }
-#agent-mode-switch[aria-checked="true"] { background: #be185d; border-color: #be185d; }
+#agent-mode-switch { border: 1px solid var(--text-color-medium, #64748b); border-radius: 16px; padding:5px 12px; background: var(--text-color-high, #475569); color: var(--background-color-high, #fff); cursor:pointer; white-space:nowrap; }
+#agent-mode-switch[aria-checked="true"] { background: var(--warn-color-medium, #be185d); border-color: var(--warn-color-medium, #be185d); }
 #agent-mode-switch:disabled { opacity:.6; cursor:default; }
-#agent-mode-switch:focus-visible { outline:2px solid #2563eb; outline-offset:3px; }
+#agent-mode-switch:focus-visible { outline:2px solid var(--primary-color-medium, #2563eb); outline-offset:3px; }
 #agent-mode-scope { flex:1 1 180px; }
-#agent-mode-notice { flex-basis:100%; color: #b45309; }
+#agent-mode-notice { flex-basis:100%; color: var(--warn-color-medium, #b45309); }
