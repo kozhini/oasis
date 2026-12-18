@@ -1,9 +1,14 @@
 ![OS](https://img.shields.io/badge/OpenWrt-blueviolet) ![License](https://img.shields.io/badge/License-MIT-green)
-# OpenWrt AI Assistant Application - Oasis (v3.2.6)
+# OpenWrt AI Assistant Application - Oasis (fork v3.2.7)
 
 > [!CAUTION]
 > This project is an experimental and exploratory software that enables AI‑driven control of network devices.
 > Due to its experimental nature, it is not intended for end‑user use at this stage.
+
+> [!NOTE]
+> This is the [kozhini/oasis](https://github.com/kozhini/oasis) fork of [utakamo/oasis](https://github.com/utakamo/oasis).
+> It tracks upstream `master` and ships prebuilt packages for GL-MT6000 / ImmortalWrt 24.10.6
+> (mediatek/filogic, aarch64_cortex-a53), built by GitHub Actions.
 
 
 > [!IMPORTANT]
@@ -23,6 +28,7 @@ This software provides the ability to link OpenWrt and AI. Based on user input, 
 |   oasis    |   AI chat core software (provides stand-alone CUI-based chat functionality)   |
 |  luci-app-oasis |   This is a plugin to use AI chat from within LuCI's WebUI. (base software is oasis)  |
 |  oasis-mod-tool |  This is a plugin that enables AI to use tools.  |
+|  oasis-mod-agent |  This is a plugin that adds Agent mode (multi-step tool use).  |
 <img width="936" height="445" alt="Image" src="https://github.com/user-attachments/assets/169aa8dd-e3c1-4f44-a1d9-0e5d452a5fd0" />
 
 # 🚀First Installation
@@ -30,12 +36,14 @@ This software provides the ability to link OpenWrt and AI. Based on user input, 
 |  Detail  |         description       |
 | :---: | :---  |
 |  OpenWrt Version Support    |   24.x   |
-|  Hardware Support |   All  |
+|  Hardware Support |   All (prebuilt release: mediatek/filogic, aarch64_cortex-a53)  |
 |  Install Size |  1.44MiB  |
 
 ```
-wget -O - https://raw.githubusercontent.com/utakamo/oasis/refs/heads/main/oasis_installer.sh | sh
+wget -O - https://raw.githubusercontent.com/kozhini/oasis/refs/heads/main/oasis_installer.sh | sh
 ```
+> Packages are downloaded from the latest release of this fork.
+> To install a specific release: `RELEASE_TAG=build-YYYYMMDD-<sha> wget -O - ... | sh`.
 > [!NOTE]
 > If an SSL certificate error occurs when running the above installer script, run the `date` command to check the current time. If the displayed time is incorrect, run `/etc/init.d/sysntpd restart`.
 > ```
@@ -49,10 +57,21 @@ wget -O - https://raw.githubusercontent.com/utakamo/oasis/refs/heads/main/oasis_
 >
 The upgrade script updates Oasis to the latest version while keeping your current settings intact.
 ```
-wget -O - https://raw.githubusercontent.com/utakamo/oasis/refs/heads/main/oasis_upgrade.sh | sh
+wget -O - https://raw.githubusercontent.com/kozhini/oasis/refs/heads/main/oasis_upgrade.sh | sh
 ```
+
+# 🔨Build from source (GitHub Actions)
+The prebuilt packages are produced by `.github/workflows/build.yaml`:
+**Actions → Build Oasis packages → Run workflow.**
+Inputs (defaults target GL-MT6000): `immortalwrt_version` (24.10.6), `target` (mediatek),
+`subtarget` (filogic), `arch` (aarch64_cortex-a53).
+The workflow downloads the matching ImmortalWrt SDK, builds `oasis`, `luci-app-oasis`,
+`oasis-mod-tool` and `oasis-mod-agent` from this repository, uploads them as an artifact and
+publishes a release tagged `build-YYYYMMDD-<sha>`.
+
 # 🧹Uninstall
 ```
+opkg remove oasis-mod-agent
 opkg remove oasis-mod-tool
 opkg remove luci-app-oasis
 opkg remove oasis
