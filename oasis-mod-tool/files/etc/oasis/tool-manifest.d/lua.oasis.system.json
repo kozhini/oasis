@@ -48,6 +48,29 @@
     {
       "execution_message": "",
       "type": "function",
+      "description": "Read recent system log entries (logread), optionally filtered by a keyword such as a service name (e.g. podkop). Returns the last matching lines.",
+      "properties": [
+        {
+          "type": "string",
+          "name": "name",
+          "description": "Optional case-insensitive substring filter [ex: podkop]"
+        },
+        {
+          "type": "string",
+          "name": "lines",
+          "description": "Optional number of lines [default 50, max 300]"
+        }
+      ],
+      "download_message": "",
+      "name": "get_logs",
+      "additional_properties": false,
+      "required": [],
+      "timeout": "",
+      "server": "oasis.system"
+    },
+    {
+      "execution_message": "",
+      "type": "function",
       "description": "Request a System Shutdown on the OpenWrt System.",
       "properties": [],
       "download_message": "",

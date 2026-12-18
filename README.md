@@ -394,6 +394,16 @@ Target Tool No: 7
  Enabled tool: get_wan_status
 ```
 
+### Step7: Reading system logs
+This fork adds a `get_logs` tool (server `oasis.system`) that returns recent `logread` output,
+optionally filtered by a keyword such as a service name, limited by line count (default 50, max 300):
+```
+root@OpenWrt:~# ubus call oasis.system get_logs '{"name":"podkop","lines":"20"}'
+```
+Ask the AI something like "read the podkop logs" - it calls the tool and analyses the result.
+Attaching the UCI configuration of the service via **Attach UCI info** lets it compare the log
+against the current settings.
+
 # Oasis RPC (json-rpc2.0)
 The RPC functionality is used for integration with external devices. In OASIS, this feature is primarily supported with the expectation of integration with chat applications on smartphones and similar platforms.  
 oasis-mobile-client: https://github.com/utakamo/oasis-mobile-client

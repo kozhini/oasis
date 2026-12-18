@@ -110,4 +110,52 @@ server.tool("get_storage_info", {
     end
 })
 
+server.tool("get_logs", {
+    tool_desc = "Read recent system log entries (logread), optionally filtered by a keyword such as a service name (e.g. podkop). Returns the last matching lines.",
+    args_desc = { "Optional case-insensitive substring filter [ex: podkop]", "Optional number of lines [default 50, max 300]" },
+    args = { name = "a_string", lines = "a_string" },
+    call = function(args)
+        local name = tostring(args.name or "")
+        local wanted = tonumber(args.lines) or 50
+        if wanted < 1 then wanted = 1 end
+        if wanted > 300 then wanted = 300 end
+
+        if #name > 0 and not name:match("^[%w%._%-]+$") then
+            return server.response({
+                result = "Invalid filter keyword. Use letters, digits, dot, underscore or dash only.",
+                status = "NG"
+            })
+        end
+
+        local needle = name:lower()
+        local matched = {}
+        local total = 0
+        local pipe = io.popen("logread 2>/dev/null")
+        if pipe then
+            for line in pipe:lines() do
+                total = total + 1
+                if needle == "" or line:lower():find(needle, 1, true) then
+                    matched[#matched + 1] = line
+                end
+            end
+            pipe:close()
+        end
+
+        local from = #matched - wanted + 1
+        if from < 1 then from = 1 end
+        local out = {}
+        for i = from, #matched do
+            out[#out + 1] = matched[i]
+        end
+
+        return server.response({
+            result = table.concat(out, "\n"),
+            count = #out,
+            matched = #matched,
+            total_lines = total,
+            status = "OK"
+        })
+    end
+})
+
 server.run(arg)
