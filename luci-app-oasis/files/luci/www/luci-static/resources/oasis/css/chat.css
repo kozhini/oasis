@@ -7,8 +7,8 @@
 
 .chat-list-container {
     flex: 2;
-    background-color: #f5f5f5;
-    border-right: 1px solid #ddd;
+    background-color: var(--background-color-low, #f5f5f5);
+    border-right: 1px solid var(--border-color-medium, #ddd);
     border-radius: 8px 8px 8px 8px;
     overflow-y: auto;
     overflow-x: hidden;
@@ -18,7 +18,7 @@
 
 .sidebar-label {
     margin: 8px 0 4px 2px;
-    color: #666;
+    color: var(--text-color-medium, #666);
     font-size: 12px;
     font-weight: 600;
 }
@@ -30,12 +30,12 @@
 }
 
 .chat-list-container li {
-    color: #444444;
+    color: var(--text-color-high, #444444);
     position: relative;
     display: flex;
     align-items: center;
     padding: 10px;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--border-color-medium, #ddd);
     cursor: pointer;
     transition: background-color 0.2s ease;
 }
@@ -48,11 +48,11 @@
 }
 
 .chat-list-container li:hover {
-    background-color: #d0d0d0;
+    background-color: var(--background-color-medium, #d0d0d0);
 }
 
 .chat-list-container li .delete-btn {
-    background-color: #ff4d4d;
+    background-color: var(--error-color-medium, #ff4d4d);
     color: white;
     border: none;
     border-radius: 4px;
@@ -63,7 +63,7 @@
 }
 
 .chat-list-container li .delete-btn:hover {
-    background-color: #ff1a1a;
+    background-color: var(--error-color-medium, #ff1a1a);
 }
 
 .oasis-hamburger-menu {
@@ -77,7 +77,7 @@
 
 .oasis-menu-btn {
     background: none;
-    color: #555555;
+    color: var(--text-color-high, #555555);
     border: none;
     font-size: 18px;
     cursor: pointer;
@@ -86,15 +86,15 @@
 }
 
 .oasis-menu-btn:hover {
-    color: #007bff;
+    color: var(--primary-color-medium, #007bff);
 }
 
 .oasis-dropdown {
     display: none;
     position: absolute;
-    background-color: #fff;
+    background-color: var(--background-color-high, #fff);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-    border: 1px solid #e6e6e6;
+    border: 1px solid var(--border-color-medium, #e6e6e6);
     border-radius: 10px;
     overflow: auto;
     z-index: 2000; /* above bottom sheet (1400) */
@@ -116,12 +116,12 @@
     font-size: 14px;
     transition: background-color 0.15s ease;
     box-sizing: border-box;
-    color: #222;
+    color: var(--text-color-highest, #222);
     border-radius: 8px;
 }
 
 .oasis-dropdown .oasis-menu-item:hover {
-    background-color: #f2f4f8;
+    background-color: var(--background-color-low, #f2f4f8);
 }
 
 .chat-config-container {
@@ -130,8 +130,8 @@
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    background-color: white;
-    border: 1px solid #eee;
+    background-color: var(--background-color-high, white);
+    border: 1px solid var(--border-color-medium, #eee);
     border-radius: 8px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     margin-bottom: 10px;
@@ -139,13 +139,13 @@
 
 .chat-container {
     flex: 8;
-    color: #222222;
+    color: var(--text-color-highest, #222222);
     margin: 0 auto;
     display: flex;
     flex-direction: column;
     height: 85vh;
     background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
-    border: 1px solid #eee;
+    border: 1px solid var(--border-color-medium, #eee);
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     overflow: hidden;
@@ -162,7 +162,7 @@
     -webkit-appearance: none;
     -moz-appearance: none;
     margin: 5px auto;
-    border: 1.5px solid #ccc;
+    border: 1.5px solid var(--border-color-medium, #ccc);
     border-radius: 8px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.1);
     cursor: pointer;
@@ -171,7 +171,7 @@
 }
 
 #ai-service-list:hover {
-    border-color: #0078d4;
+    border-color: var(--primary-color-medium, #0078d4);
     box-shadow: 0 4px 12px rgba(0, 120, 212, 0.2);
 }
 
@@ -183,7 +183,7 @@
 .chat-messages {
     flex: 1;
     overflow-y: auto;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--border-color-medium, #eee);
     padding: 12px 16px;
     overflow-anchor: none; /* avoid jumpy auto-anchoring on mobile */
 }
@@ -223,7 +223,7 @@
 .message .message-text ol {
     margin: 8px 0;
     padding-left: 1.2em;
-    color: #222;
+    color: var(--text-color-highest, #222);
     list-style-position: outside;
 }
 .message .message-text ul { list-style: disc; }
@@ -245,10 +245,10 @@
     margin-top: 4px;
     text-align: right;
     font-size: 11px;
-    color: #999;
+    color: var(--text-color-low, #999);
 }
 .message .message-text:hover .message-meta {
-    color: #666;
+    color: var(--text-color-medium, #666);
 }
 
 .message.sent .message-text {
@@ -260,7 +260,7 @@
 }
 
 .message.received .message-text {
-    background: #ffffff;
+    background: var(--background-color-high, #ffffff);
     border: 1px solid #ebebeb;
     align-self: flex-start;
 }
@@ -269,7 +269,7 @@
     background-color: #f1f1f1;
     align-self: center;
     margin: auto;
-    background-color: white;
+    background-color: var(--background-color-high, white);
     border-radius: 5px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
@@ -278,8 +278,8 @@
     display: flex;
     gap: 10px;
     padding: 10px;
-    border-top: 1px solid #eee;
-    background: #fff;
+    border-top: 1px solid var(--border-color-medium, #eee);
+    background: var(--background-color-high, #fff);
 }
 .chat-input.input-disabled {
     pointer-events: none;
@@ -294,7 +294,7 @@
     flex: 1;
     padding: 10px;
     border-radius: 4px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border-color-medium, #ccc);
 }
 
 #message-input {
@@ -304,7 +304,7 @@
     resize: none;
     overflow-y: auto;
     font-size: 1rem;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color-medium, #ddd);
     border-radius: 10px;
     box-sizing: border-box;
     padding: 8px 12px;
@@ -423,9 +423,9 @@ textarea:focus-visible {
     padding: 10px 20px;
     width: 50%;
     height: 3rem;
-    background-color: #ffffff;
+    background-color: var(--background-color-high, #ffffff);
     border: 1px solid #000000;
-    color: #333333;
+    color: var(--text-color-highest, #333333);
     border-radius: 4px;
     cursor: pointer;
 }
@@ -466,8 +466,8 @@ textarea:focus-visible {
 .applying-popup {
     display: none;
     position: fixed;
-    background-color: white;
-    border: 1px solid #ccc;
+    background-color: var(--background-color-high, white);
+    border: 1px solid var(--border-color-medium, #ccc);
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0,0,0,.12);
     width: min(480px, calc(100vw - 32px));
@@ -479,8 +479,8 @@ textarea:focus-visible {
 .confirm-popup {
     display: none;
     position: fixed;
-    background-color: white;
-    border: 1px solid #ccc;
+    background-color: var(--background-color-high, white);
+    border: 1px solid var(--border-color-medium, #ccc);
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0,0,0,.12);
     width: min(480px, calc(100vw - 32px));
@@ -497,8 +497,8 @@ textarea:focus-visible {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background-color: white;
-    border: 1px solid #ccc;
+    background-color: var(--background-color-high, white);
+    border: 1px solid var(--border-color-medium, #ccc);
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     width: 400px;
@@ -549,7 +549,7 @@ textarea:focus-visible {
 .progress-info {
     margin-top: 6px;
     font-size: 12px;
-    color: #666;
+    color: var(--text-color-medium, #666);
 }
 
 #confirm-popup-pre {
@@ -575,7 +575,7 @@ textarea:focus-visible {
     padding: 0 10px;
     border: none;
     background: #e9ecef;
-    color: #333;
+    color: var(--text-color-highest, #333);
     border-radius: 8px;
     cursor: pointer;
 }
@@ -592,7 +592,7 @@ textarea:focus-visible {
 }
 
 .close-applying-popup:hover {
-    background-color: #007bff;
+    background-color: var(--primary-color-medium, #007bff);
 }
 
 .typing-dots {
@@ -693,9 +693,9 @@ textarea:focus-visible {
     #smp-chat-item-dropdown li.smp-field select {
         width: 100%;
         box-sizing: border-box;
-        background: #ffffff;
-        color: #222;
-        border: 1px solid #ccc;
+        background: var(--background-color-high, #ffffff);
+        color: var(--text-color-highest, #222);
+        border: 1px solid var(--border-color-medium, #ccc);
         border-radius: 6px;
         padding: 6px 8px;
     }
@@ -711,7 +711,7 @@ textarea:focus-visible {
         padding: 2px;
         height: 2rem;
         width: 100%;
-        background-color: #007bff;
+        background-color: var(--primary-color-medium, #007bff);
         color: white;
         cursor: pointer;
     }
@@ -761,7 +761,7 @@ textarea:focus-visible {
     
     .oasis-menu-btn {
         background: none;
-        color: #555555;
+        color: var(--text-color-high, #555555);
         border: none;
         font-size: 18px;
         cursor: pointer;
@@ -770,7 +770,7 @@ textarea:focus-visible {
     }
     
     .oasis-menu-btn:hover {
-        color: #007bff;
+        color: var(--primary-color-medium, #007bff);
     }
 
     .oasis-dropdown {
@@ -779,7 +779,7 @@ textarea:focus-visible {
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        background-color: #fff;
+        background-color: var(--background-color-high, #fff);
         box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
         border-radius: 4px;
         overflow: hidden;
@@ -800,7 +800,7 @@ textarea:focus-visible {
         font-size: 14px;
         transition: background-color 0.2s ease;
         box-sizing: border-box;
-        color: #222; /* match desktop */
+        color: var(--text-color-highest, #222); /* match desktop */
     }
     
     .oasis-dropdown .oasis-menu-item:hover {
@@ -816,7 +816,7 @@ textarea:focus-visible {
         height: 5.0rem;
         width : 100%;
         font-size: 1rem;
-        border: 1px solid #ccc;
+        border: 1px solid var(--border-color-medium, #ccc);
         border-radius: 4px;
         box-sizing: border-box;
     }
@@ -830,9 +830,9 @@ textarea:focus-visible {
         padding: 10px 20px;
         width: 50%;
         height: 3rem;
-        background-color: #ffffff;
+        background-color: var(--background-color-high, #ffffff);
         border: 1px solid #000000;
-        color: #333333;
+        color: var(--text-color-highest, #333333);
         border-radius: 4px;
         cursor: pointer;
     }
@@ -869,7 +869,7 @@ textarea:focus-visible {
 
     .send-icon {
         display: inline;
-        color: #007bff;
+        color: var(--primary-color-medium, #007bff);
     }
     
     .oasis-menu-btn {
@@ -899,7 +899,7 @@ textarea:focus-visible {
     left: 10px; right: 10px; bottom: -60vh;
     height: 60vh;
     max-height: calc(100vh - 20px);
-    background: #fff;
+    background: var(--background-color-high, #fff);
     border-radius: 12px 12px 0 0;
     box-shadow: 0 -8px 20px rgba(0,0,0,.12);
     transition: bottom .25s ease;
@@ -917,7 +917,7 @@ textarea:focus-visible {
 /* show toggle only on small screens */
 .sheet-handle {
     width: 36px; height: 4px; border-radius: 2px;
-    background: #ccc; margin: 0 auto 8px;
+    background: var(--background-color-medium, #ccc); margin: 0 auto 8px;
 }
 .sheet-actions { margin-top: 12px; display: flex; justify-content: flex-end; }
 
@@ -953,14 +953,14 @@ textarea:focus-visible {
 .mobile-bottom-sheet #mb-chat-list li:hover { background: #f2f5fa; }
 .mobile-bottom-sheet #mb-chat-list li span {
     flex: 1 1 auto;
-    color: #222;
+    color: var(--text-color-highest, #222);
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
 }
 /* Show kebab menu inside bottom sheet history */
 .mobile-bottom-sheet #mb-chat-list .oasis-hamburger-menu { display: inline-flex; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); }
-.mobile-bottom-sheet #mb-chat-list .oasis-menu-btn { color: #555555; }
+.mobile-bottom-sheet #mb-chat-list .oasis-menu-btn { color: var(--text-color-high, #555555); }
 
 /* Import button inside bottom sheet */
 .mobile-bottom-sheet #smp-import-button {
@@ -970,7 +970,7 @@ textarea:focus-visible {
     padding: 6px;
     height: 2.2rem;
     width: 100%;
-    background-color: #0d6efd;
+    background-color: var(--primary-color-medium, #0d6efd);
     color: #ffffff;
     border-radius: 8px;
     margin-bottom: 8px;
@@ -987,7 +987,7 @@ textarea:focus-visible {
 .oasis-dropdown .oasis-menu-item[data-action="delete"]:hover { background: #fee4e2; }
 
 .console-command-color {
-    background-color:#333333;
+    background-color: #333333;
     color: #ffffff;
 }
 
@@ -1032,7 +1032,7 @@ textarea:focus-visible {
 
 .tool-activity-title {
     font-weight: 600;
-    color: #555;
+    color: var(--text-color-high, #555);
     margin-bottom: 8px;
 }
 
@@ -1169,7 +1169,7 @@ textarea:focus-visible {
     padding: 6px 10px;
     border-left: 3px solid #cfe7ff;
     background: #f7fbff;
-    color: #444;
+    color: var(--text-color-high, #444);
 }
 
 .inline-code {
@@ -1201,7 +1201,7 @@ pre {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background-color: white;
+    background-color: var(--background-color-high, white);
     padding: 20px 24px;
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0,0,0,.12);
@@ -1209,7 +1209,7 @@ pre {
 }
 
 .export-popup h3, .rename-popup h3 {
-    color:#333333;
+    color: var(--text-color-highest, #333333);
 }
 
 .export-popup-overlay, .rename-popup-overlay {
@@ -1256,7 +1256,7 @@ pre {
 #rename-line-box {
     width: 100%;
     background-color: #333333;
-    color:white;
+    color: white;
 }
 
 #finalize {
@@ -1265,7 +1265,7 @@ pre {
 }
 
 #json-export, #text-export, #rename, #ask, #rollback {
-    background-color: #007bff;
+    background-color: var(--primary-color-medium, #007bff);
     color: white;
 }
 
@@ -1465,14 +1465,14 @@ pre {
   border-collapse: separate;
   border-spacing: 0;
   margin: 8px 0;
-  background: #fff;
+  background: var(--background-color-high, #fff);
   border: 1px solid #e6e9ef;
   border-radius: 8px;
 }
 
 .md-table thead th {
   background: #f6f8fa;
-  color: #222;
+  color: var(--text-color-highest, #222);
   font-weight: 600;
   padding: 10px 12px;
   border-bottom: 1px solid #eaeef4;
@@ -1482,7 +1482,7 @@ pre {
 .md-table td {
   padding: 10px 12px;
   font-size: 0.95em;
-  color: #222;
+  color: var(--text-color-highest, #222);
   vertical-align: top;
   white-space: nowrap;
   overflow-wrap: normal;
@@ -1522,7 +1522,7 @@ pre {
   border: 1px solid #d9e0ea;
   border-radius: 10px;
   color: #1f2937;
-  background: #fff;
+  background: var(--background-color-high, #fff);
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.26);
 }
 
@@ -1583,7 +1583,7 @@ pre {
   padding: 18px;
   border: 1px solid #d9e0ea;
   border-radius: 10px;
-  background: #fff;
+  background: var(--background-color-high, #fff);
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.26);
 }
 
@@ -1719,7 +1719,7 @@ pre {
   border: 1px solid #bfc9d7;
   border-radius: 5px;
   color: #1f2937;
-  background: #fff;
+  background: var(--background-color-high, #fff);
 }
 
 .oasis-wifi-field input:focus,
@@ -1786,9 +1786,9 @@ pre {
 
 /* A single shared control remains visible above the composer on all screens. */
 .agent-mode-control { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; padding:4px 0 8px; font-size:12px; }
-#agent-mode-switch { border:1px solid #64748b; border-radius:16px; padding:5px 12px; background:#475569; color:#fff; cursor:pointer; white-space:nowrap; }
-#agent-mode-switch[aria-checked="true"] { background:#be185d; border-color:#be185d; }
+#agent-mode-switch { border: 1px solid #64748b; border-radius: 16px; padding:5px 12px; background: #475569; color: #fff; cursor:pointer; white-space:nowrap; }
+#agent-mode-switch[aria-checked="true"] { background: #be185d; border-color: #be185d; }
 #agent-mode-switch:disabled { opacity:.6; cursor:default; }
 #agent-mode-switch:focus-visible { outline:2px solid #2563eb; outline-offset:3px; }
 #agent-mode-scope { flex:1 1 180px; }
-#agent-mode-notice { flex-basis:100%; color:#b45309; }
+#agent-mode-notice { flex-basis:100%; color: #b45309; }

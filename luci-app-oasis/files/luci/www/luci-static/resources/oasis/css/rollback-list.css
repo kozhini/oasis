@@ -5,12 +5,12 @@
 }
 
 .rollback-card {
-    background: #fff;
+    background: var(--background-color-high, #fff);
     border-radius: 12px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
     padding: 16px 20px;
     margin-bottom: 22px;
-    color: #333;
+    color: var(--text-color-highest, #333);
 }
 
 .text-box {
@@ -85,15 +85,15 @@
 }
 
 .toast.success {
-    background: #198754;
+    background: var(--success-color-medium, #198754);
 }
 
 .toast.error {
-    background: #dc3545;
+    background: var(--error-color-medium, #dc3545);
 }
 
 .toast.info {
-    background: #0d6efd;
+    background: var(--primary-color-medium, #0d6efd);
 }
 
 /* Confirm dialog */
@@ -111,7 +111,7 @@
 }
 
 .confirm-card {
-    background: #ffffff;
+    background: var(--background-color-high, #ffffff);
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
     padding: 18px 20px;

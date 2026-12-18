@@ -12,7 +12,7 @@ h2 {
 h3 {
     margin: 0;
     font-size: 1rem;
-    color: #555;
+    color: var(--text-color-high, #555);
 }
 
 .server-block {
@@ -75,13 +75,13 @@ h3 {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: #fff;
+    background: var(--background-color-high, #fff);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
     transition: transform 150ms ease;
 }
 
 .tools-switch[aria-checked="true"] .tools-switch-track {
-    background: #198754;
+    background: var(--success-color-medium, #198754);
     border-color: #198754;
 }
 
@@ -165,7 +165,7 @@ h3 {
 .server-description {
     margin: 0 0 8px;
     font-size: 0.92rem;
-    color: #666;
+    color: var(--text-color-medium, #666);
     line-height: 1.45;
 }
 
@@ -188,7 +188,7 @@ h3 {
     padding: 0 14px;
     border: 1px solid #c7d8f6;
     border-radius: 10px;
-    background: #ffffff;
+    background: var(--background-color-high, #ffffff);
     color: #2f5f96;
     cursor: pointer;
     font-weight: 600;
@@ -231,7 +231,7 @@ h3 {
     margin: 10px 0 0;
     padding: 12px 14px;
     border-radius: 10px;
-    background: #ffffff;
+    background: var(--background-color-high, #ffffff);
     border: 1px solid #dbe6f5;
     color: #243447;
     font-size: 0.9rem;
@@ -271,7 +271,7 @@ h3 {
 
 /* Card */
 .cell {
-    background: #fff;
+    background: var(--background-color-high, #fff);
     border-radius: 12px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
     padding: 14px 16px;
@@ -287,7 +287,7 @@ h3 {
 }
 
 .cell-title {
-    color: #333;
+    color: var(--text-color-highest, #333);
     font-weight: 700;
     font-size: 1.05rem;
     display: flex;
@@ -335,7 +335,7 @@ h3 {
 
 .cell-description {
     font-size: 0.92rem;
-    color: #444;
+    color: var(--text-color-high, #444);
     line-height: 1.45;
 }
 
@@ -402,15 +402,15 @@ h3 {
 }
 
 .toast.success {
-    background: #198754;
+    background: var(--success-color-medium, #198754);
 }
 
 .toast.error {
-    background: #dc3545;
+    background: var(--error-color-medium, #dc3545);
 }
 
 .toast.info {
-    background: #0d6efd;
+    background: var(--primary-color-medium, #0d6efd);
 }
 
 /* Simple error modal */
@@ -428,7 +428,7 @@ h3 {
 }
 
 .tools-card {
-    background: #ffffff;
+    background: var(--background-color-high, #ffffff);
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
     padding: 18px 20px;

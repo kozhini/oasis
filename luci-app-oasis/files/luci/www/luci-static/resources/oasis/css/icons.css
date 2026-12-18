@@ -52,7 +52,7 @@
     position: fixed;
     top: 50%;
     left: 50%;
-    background-color: white;
+    background-color: var(--background-color-high, white);
     border: 1px solid #aaa;
     transform: translate(-50%, -50%);
     border-radius: 8px;
@@ -63,11 +63,11 @@
 }
 
 #upload-image-container h3 {
-    color: #696969;
+    color: var(--text-color-medium, #696969);
 }
 
 .custom-button:disabled {
-    background-color: #4caf50;
+    background-color: var(--success-color-medium, #4caf50);
 }
 
 #oasis-icon-container {
@@ -89,11 +89,11 @@
     border-radius: 10px;
     border: 3px solid transparent;
     transition: 0.3s;
-    background-color: #ffffff;
+    background-color: var(--background-color-high, #ffffff);
 }
 
 input[type="radio"]:checked + img {
-    border-color: #007bff;
+    border-color: var(--primary-color-medium, #007bff);
 }
 
 .icon-label input {
@@ -106,7 +106,7 @@ input[type="radio"]:checked + img {
     max-width: 400px;
     padding: 20px;
     margin: 20px auto;
-    border: 2px dashed #ccc;
+    border: 2px dashed var(--border-color-medium, #ccc);
     border-radius: 10px;
     cursor: pointer;
     text-align: center;
@@ -137,7 +137,7 @@ input[type="radio"]:checked + img {
 }
 
 .confirm-card {
-    background: #ffffff;
+    background: var(--background-color-high, #ffffff);
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
     padding: 18px 20px;
