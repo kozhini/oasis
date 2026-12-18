@@ -111,14 +111,14 @@ server.tool("get_storage_info", {
 })
 
 server.tool("get_logs", {
-    tool_desc = "Read recent system log entries (logread). The optional filter is a plain case-insensitive substring, NOT a regular expression - pass a single keyword such as a service name (e.g. podkop). Prefer one keyword filter; only omit the filter when the user explicitly asks for the whole log. Optional line limit, default 50, max 300.",
+    tool_desc = "Read recent system log entries (logread). The optional filter is a plain case-insensitive substring, NOT a regular expression - pass a single keyword such as a service name (e.g. podkop). Prefer one keyword filter; only omit the filter when the user explicitly asks for the whole log. Optional line limit, default 50, max 100.",
     args_desc = { "Optional case-insensitive substring filter [ex: podkop]", "Optional number of lines [default 50, max 300]" },
     args = { name = "a_string", lines = "a_string" },
     call = function(args)
         local name = tostring(args.name or "")
         local wanted = tonumber(args.lines) or 50
         if wanted < 1 then wanted = 1 end
-        if wanted > 300 then wanted = 300 end
+        if wanted > 100 then wanted = 100 end
 
         if #name > 0 and not name:match("^[%w%._%-]+$") then
             return server.response({
