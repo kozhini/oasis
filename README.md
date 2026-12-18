@@ -23,12 +23,18 @@
 
 This software provides the ability to link OpenWrt and AI. Based on user input, the AI provides the optimal settings for OpenWrt; the OpenWrt device itself analyzes the information provided by the AI, verifies the validity of that information, and then notifies the user.
 
-|  Application  |         description       |
-| :---: | :---  |
-|   oasis    |   AI chat core software (provides stand-alone CUI-based chat functionality)   |
-|  luci-app-oasis |   This is a plugin to use AI chat from within LuCI's WebUI. (base software is oasis)  |
-|  oasis-mod-tool |  This is a plugin that enables AI to use tools.  |
-|  oasis-mod-agent |  This is a plugin that adds Agent mode (multi-step tool use).  |
+| Package | What it is / why |
+| :--- | :--- |
+| oasis | Core engine: AI chat, chat storage, rollback, rpcd services (`oasis.chat`, `oasis.title`) and the console client (`oasis`). Required by every other package. |
+| luci-app-oasis | LuCI Web UI for Oasis: chat, tools, general settings and rollback pages. Without it Oasis works from the console only. |
+| oasis-mod-tool | Gives the AI tools to act on the router (network, system, services, Wi-Fi over ubus), the tool manager and the confirmation forms. Without it the AI can only answer in text. |
+| oasis-mod-agent | Agent mode: multi-step tasks where the AI chains several tool calls under policy and round limits. |
+| oasis-mod-retired | Archive of deprecated features (e.g. the legacy assist filter that parsed `uci` commands from AI replies). Install only if you need the old behaviour. |
+| oasis-mod-spring | Automation daemon (`spring`, `springd`) with netlink hooks. Not built by the workflow. |
+| oasis-mod-test | Developer test harness and assertion suite. Not meant for a production router. |
+| oasis-tool-edge | Tool Edge RPC account management. Not built by the workflow. |
+| oasis-tool-maker | Helper for creating your own tool definitions. Not built by the workflow. |
+| luci-i18n-oasis-ja | Japanese translation of the Web UI. Not built by the workflow. |
 <img width="936" height="445" alt="Image" src="https://github.com/user-attachments/assets/169aa8dd-e3c1-4f44-a1d9-0e5d452a5fd0" />
 
 # 🚀First Installation

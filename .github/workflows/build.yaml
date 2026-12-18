@@ -87,13 +87,14 @@ jobs:
           CONFIG_PACKAGE_luci-app-oasis=y
           CONFIG_PACKAGE_oasis-mod-tool=y
           CONFIG_PACKAGE_oasis-mod-agent=y
+          CONFIG_PACKAGE_oasis-mod-retired=y
           EOF
           make -C openwrt defconfig
 
       - name: Build packages
         run: |
           set -e -x -o pipefail
-          for pkg in oasis luci-app-oasis oasis-mod-tool oasis-mod-agent; do
+          for pkg in oasis luci-app-oasis oasis-mod-tool oasis-mod-agent oasis-mod-retired; do
             make -C openwrt "package/feeds/oasis/${pkg}/compile" -j "$(nproc)"
           done
 
@@ -104,7 +105,7 @@ jobs:
           mkdir -p dist
           find openwrt/bin/packages -type f \( -name '*.ipk' -o -name '*.apk' \) -path '*/oasis/*' -exec cp {} dist/ \;
           ls -1 dist
-          for expected in oasis luci-app-oasis oasis-mod-tool oasis-mod-agent; do
+          for expected in oasis luci-app-oasis oasis-mod-tool oasis-mod-agent oasis-mod-retired; do
             if [ -z "$(find dist -maxdepth 1 -name "${expected}_*" -print -quit)" ]; then
               echo "ERROR: package ${expected} not found in dist"
               exit 1
