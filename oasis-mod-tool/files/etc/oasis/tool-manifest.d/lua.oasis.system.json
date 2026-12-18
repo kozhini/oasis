@@ -48,7 +48,7 @@
     {
       "execution_message": "",
       "type": "function",
-      "description": "Read recent system log entries (logread), optionally filtered by a keyword such as a service name (e.g. podkop). Returns the last matching lines.",
+      "description": "Read recent system log entries (logread). The optional filter is a plain case-insensitive substring, NOT a regular expression - pass a single keyword such as a service name (e.g. podkop). Optional line limit, default 50, max 300.",
       "properties": [
         {
           "type": "string",
