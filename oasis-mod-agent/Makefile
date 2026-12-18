@@ -1,7 +1,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=oasis-mod-agent
-PKG_VERSION:=1.1.0
+PKG_VERSION:=1.1.1
 PKG_RELEASE:=1
 
 APP_DIR := /usr/lib/lua/oasis/agent
@@ -13,7 +13,7 @@ define Package/oasis-mod-agent
     SECTION:=utakamo
     TITLE:= Agent mode plugin for Oasis
     DEPENDS:=+oasis-mod-tool
-    EXTRA_DEPENDS:=oasis (>=3.2.6-r26), oasis-mod-tool (>=1.1.1-r18)
+    EXTRA_DEPENDS:=oasis (>=3.2.7-r1), oasis-mod-tool (>=1.1.2-r1)
     PKGARCH:=all
 endef
 

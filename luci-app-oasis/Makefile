@@ -1,8 +1,8 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-app-oasis
-PKG_VERSION:=3.2.6
-PKG_RELEASE:=39
+PKG_VERSION:=3.2.7
+PKG_RELEASE:=1
 
 SOURCE_DIR:=./files/luci
 
@@ -19,7 +19,7 @@ define Package/luci-app-oasis
     SECTION:=utakamo
     TITLE:= AI Support Application
     DEPENDS:=+oasis +luci-compat
-    EXTRA_DEPENDS:=oasis (>=3.2.6-r28)
+    EXTRA_DEPENDS:=oasis (>=3.2.7-r1)
     PKGARCH:=all
 endef
 
