@@ -1,27 +1,24 @@
 ![OS](https://img.shields.io/badge/OpenWrt-blueviolet) ![License](https://img.shields.io/badge/License-MIT-green)
-# OpenWrt AI Assistant Application - Oasis (fork v3.2.7)
+# OpenWrt AI Assistant Application - Oasis
 
 > [!CAUTION]
 > This project is an experimental and exploratory software that enables AI‑driven control of network devices.
 > Due to its experimental nature, it is not intended for end‑user use at this stage.
 
 > [!NOTE]
-> This is the [kozhini/oasis](https://github.com/kozhini/oasis) fork of [utakamo/oasis](https://github.com/utakamo/oasis).
-> It tracks upstream `master` and ships prebuilt packages built by GitHub Actions.
-> The packages are architecture-independent (Lua/JavaScript only, no kernel modules), so they
-> install on any device running OpenWrt 24.x; the only requirements are the user-space
-> dependencies from the standard feeds (Lua runtime, `lua-curl-v3`, `luci-compat`, `ucode`).
+This is the [kozhini/oasis](https://github.com/kozhini/oasis) fork of [utakamo/oasis](https://github.com/utakamo/oasis).
+It tracks upstream `master` and ships prebuilt packages built by GitHub Actions.
+The packages are architecture-independent (Lua/JavaScript only, no kernel modules), so they
+install on any device running OpenWrt 24.x; the only requirements are the user-space
+dependencies from the standard feeds (Lua runtime, `lua-curl-v3`, `luci-compat`, `ucode`).
 
-
-> [!IMPORTANT]
-> >
-> **Support AI Service**
-> - OpenAI
-> - Ollama
-> - Google Gemini
-> - Anthropic
-> - OpenRouter
-> - LM Studio
+ **Support AI Service**
+ - OpenAI
+ - Ollama
+ - Google Gemini
+ - Anthropic
+ - OpenRouter
+ - LM Studio
 
 This software provides the ability to link OpenWrt and AI. Based on user input, the AI provides the optimal settings for OpenWrt; the OpenWrt device itself analyzes the information provided by the AI, verifies the validity of that information, and then notifies the user.
 
@@ -39,7 +36,7 @@ This software provides the ability to link OpenWrt and AI. Based on user input, 
 | luci-i18n-oasis-ja | Japanese translation of the Web UI. Not built by the workflow. |
 <img width="936" height="445" alt="Image" src="https://github.com/user-attachments/assets/169aa8dd-e3c1-4f44-a1d9-0e5d452a5fd0" />
 
-# 🚀First Installation
+# First Installation
 
 |  Detail  |         description       |
 | :---: | :---  |
@@ -59,140 +56,24 @@ wget -O - https://raw.githubusercontent.com/kozhini/oasis/refs/heads/main/oasis_
 > root@OpenWrt:~# /etc/init.d/sysntpd restart
 > ```
 
-# 🚀Upgrade to the latest version
-> [!IMPORTANT]
-> This update script is available for Oasis version 3.0.0 and later. If you are using an older version, please uninstall it first and then reinstall using the installation script.
->
+# Upgrade to the latest version
+
 The upgrade script updates Oasis to the latest version while keeping your current settings intact.
 ```
 wget -O - https://raw.githubusercontent.com/kozhini/oasis/refs/heads/main/oasis_upgrade.sh | sh
 ```
-
-# 🔨Build from source (GitHub Actions)
-The prebuilt packages are produced by `.github/workflows/build.yaml`:
-**Actions → Build Oasis packages → Run workflow.**
-Inputs: `immortalwrt_version` (default 24.10.6), `target` (default mediatek), `subtarget` (default filogic),
-`arch` (default aarch64_cortex-a53) — set them to match your device.
-The workflow downloads the matching ImmortalWrt SDK, builds `oasis`, `luci-app-oasis`,
-`oasis-mod-tool`, `oasis-mod-agent` and `oasis-mod-retired` from this repository, uploads them as
-an artifact and publishes a release tagged `build-YYYYMMDD-<sha>`.
-
-# 🧹Uninstall
-```
-opkg remove oasis-mod-agent
-opkg remove oasis-mod-tool
-opkg remove luci-app-oasis
-opkg remove oasis
-rm -r /etc/oasis
-```
-
 ## AI Setting
 [Main] ---> [Network] ---> [Oasis] ---> [General Setting]
 ### 1. Example OpenAI Setup
 <img width="940" height="319" alt="Image" src="https://github.com/user-attachments/assets/c7c9d912-bee7-420e-871c-5d252c58ebcf" />
 
 > [!NOTE]
-> #### 1.1. OpenAI Endpoint
-> If you want to use OpenAI, you need to set the Endpoint Type.
-> - Default Endpoint ----> https://api.openai.com/v1/chat/completions
+> #### 1.1. Open AI Сompatable Endpoint (including Local)
+> If you want to use AI, you need to set the Endpoint Type.
+> - Chouse one of Default Endpoints ----> API Key-specified endpoint
 > - Custom Endpoint ----> User-specified endpoint
 >
-> #### 1.2. OpenAI API Key  
-> Please create an API Key on your OpenAI Platform page.  
-> https://platform.openai.com/docs/overview
->
-> #### 1.3. OpenAI LLM Models
-> - gpt-3.5-turbo
-> - gpt-4
-> - gpt-4o
-> - etc...
-> 
-> Show more:  
-> https://platform.openai.com/docs/models
 
-### 2. Example Gemini Setup
-> [!NOTE]
-> #### 2.1. Gemini Endpoint
-> If you want to use OpenAI, you need to set the Endpoint Type.  
-> - Default Endpoint ----> https://generativelanguage.googleapis.com
-> - Custom Endpoint ----> User-specified endpoint  
->
-> #### 2.1. Gemini API Key  
-> Please create an API Key on your Google AI Studio.  
-> https://aistudio.google.com/welcome
-> 
-> #### 2.3. Gemini LLM Models
-> - gemini-2.0-flash
-> - gemini-2.5-flash
-> - etc ...
-
-### 3. Example Anthropic Setup
-> [!NOTE]
-> #### 3.1. Anthropic Endpoint
-> If you want to use Anthropic, you need to set the Endpoint Type.
-> - Default Endpoint ----> https://api.anthropic.com/v1/messages
-> - Custom Endpoint ----> User-specified endpoint
->
-> #### 3.2. Anthropic API Key  
-> Please create an API Key on your Anthropic Account page.  
-> https://docs.claude.com/en/api/admin-api/apikeys/get-api-key
->
-> #### 3.3. Anthropic LLM Models
-> Please check Anthropic website.  
-> https://docs.claude.com/en/docs/about-claude/models/overview
-
-### 4. Example OpenRouter Setup
-> [!NOTE]
-> #### 4.1. OpenRouter Endpoint
-> If you want to use OpenRouter, you need to set the Endpoint Type.
-> - Default Endpoint ----> https://openrouter.ai/api/v1/chat/completions
-> - Custom Endpoint ----> User-specified endpoint
->
-> #### 4.2. OpenRouter API Key  
-> Please create an API Key on your OpenRouter Account page.  
-> https://openrouter.ai/
->
-> #### 4.3. OpenRouter LLM Models
-> Please check OpenRouter website.  
-> https://openrouter.ai/models
-
-### 5. Example Ollama Setup
-<img width="853" alt="Image" src="https://github.com/user-attachments/assets/7cc74e68-c920-4f2a-b0df-c0eba7264774" />
-
-> [!NOTE]
-> #### 5.1. About Ollama (AI Server) Setup
-> If you want to use Ollama, you need to set the Ollama parameters (OLLAMA_HOST and OLLAMA_ORIGINS) with the values shown below.  
-> ```
-> OLLAMA_HOST=0.0.0.0
-> OLLAMA_ORIGINS=*
-> ```
-> Change the Ollama parameter configuration file (Linux) or environment variables (Windows) that exist on the PC where Ollama is installed to the above values.
->   
-> My technical blog has an introductory page on the above Ollama setup, which describes the setup on Windows and Linux (Japanese Page).
-> https://utakamo.com/article/ai/llm/ollama/setup/index.html#network-support
->
-> #### 5.2. Ollama Endpoint
-> Ollama Endpoint Format: ```http://<Your Ollama PC Address>:11434/api/chat ```  
-> In the example above, Ollama's IP address is 192.168.1.109/24, so ```http://192.168.1.109:11434/api/chat``` is set as the endpoint.
->
-> #### 5.3. Ollama API Key
-> When using Ollama, an API key is typically not required, so nothing needs to be entered in the API Key field on this settings page.
->
-> #### 5.4. LLM Models
-> https://ollama.com/library
-
-### 6. LM Studio
-
-> [!NOTE]
-> #### 6.1. Select LLM Model
-> <img width="959" height="503" alt="image" src="https://github.com/user-attachments/assets/306c9fcc-8e7e-4d28-b36f-7f1fc9cc25dd" />
-> 
-> #### 6.2. LM Studio (AI Server) Setup & Endpoint
-> <img width="1918" height="1005" alt="image" src="https://github.com/user-attachments/assets/b49c1a16-276a-404f-82fe-62f357869aef" />
->
-> #### 6.3. LM Studio API Key
-> When using LM Studio, an API key is typically not required, so nothing needs to be entered in the API Key field on this settings page.
->
 
 
 
@@ -235,72 +116,7 @@ For more information, check out the repository below.
 
 https://github.com/utakamo/oasis-tool-box  
 
-> [!IMPORTANT]
-> This feature requires that the AI supports tool usage. OpenAI's AI can use tools.
-> However, when using Ollama, some AIs may not support tool usage.
-> For details on which Ollama AIs support tools, please refer to the URL below.  
-> https://ollama.com/blog/tool-support
 
-## Select AI Icon
-In Oasis, users can freely change the AI's chat icon to create a sense of familiarity with the AI.
-<img width="944" height="421" alt="Image" src="https://github.com/user-attachments/assets/c5fb33c2-5b66-4799-ac04-76923ec58b5b" />  
-Click your preferred icon image and press the Select button to apply the setting. 
-<img width="938" height="416" alt="image" src="https://github.com/user-attachments/assets/ba52f754-2da4-4762-bcbf-e3883a4adad6" />  
-<img width="927" height="446" alt="image" src="https://github.com/user-attachments/assets/2e96eaf4-a02c-442c-aca1-1af4dafb2063" />  
-To add your favorite icon image (e.g., png), drag and drop it or click under Upload Icon.
-<img width="930" height="421" alt="image" src="https://github.com/user-attachments/assets/0ad89b02-221f-4a5d-8b30-070cc5112a28" />  
-Pressing the Upload button stores the icon in the OpenWrt device.
-<img width="940" height="414" alt="image" src="https://github.com/user-attachments/assets/bb24980e-0b37-42c2-99d4-8ff622fa600f" />  
-
-## OpenWrt Theme Overview
-### Bootstrap Theme
-<img width="1896" height="880" alt="image" src="https://github.com/user-attachments/assets/059f303d-bf05-458b-8733-903294935187" />
-
-### OpenWrt Theme
-<img width="947" height="443" alt="image" src="https://github.com/user-attachments/assets/6e5c9ad7-26a9-4358-9ce9-84a96c7b4da3" />
-
-### OpenWrt2020 Theme
-<img width="946" height="443" alt="image" src="https://github.com/user-attachments/assets/e4a1d1bf-6d05-4217-b4a7-126e3a1de7d2" />
-
-### Matrial Theme
-<img width="951" height="442" alt="image" src="https://github.com/user-attachments/assets/68bbf3c0-a420-411b-a810-106e26e8db5d" />
-
-### Alpha Theme
-<img width="959" height="442" alt="image" src="https://github.com/user-attachments/assets/c335f8f8-a85a-440d-9b2c-4610047a6f95" />
-
-### Argon Theme
-<img width="949" height="440" alt="image" src="https://github.com/user-attachments/assets/b95b96ef-dfe5-4ce9-adb7-061a60caab68" />
-
-## Oasis CLI Commands
-```
-root@OpenWrt:~# oasis
-Usage: oasis <command> [[<options>] arguments]...
-
-Options:
- -u <Endpoint>          Set the  AI Service Endpoint(URL)
- -k <api-key>           Set the API key
- -m <model>             Set the LLM model
- -p <storage>           Set the storage path
- -s <sysmsg key>        Select the system message key  (for sysmsg command)
- -c <system message>    Create new system message data (for sysmsg command)
-
-Commands:
- storage <path> [<chat-max>]
- add [<service> [<endpoint> [<api-key> [<model> [<storage>]]]]]
- change [no=<service-number> [<options> <value>]...]
- select [no=<service-number>]
- delete no=<service-number>
- chat [no=<chat-number>]
- prompt <message>
- sysmsg [<chat|prompt> <options> <value>]
- delchat no=<chat-number>
- rename no=<chat-number> <title>
- list
- tools
-
-Docs:
- https://github.com/utakamo/oasis
-```
 ## Usage
 ### Step1: Setting up ai service  
 - Example of OpenAI
