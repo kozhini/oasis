@@ -48,7 +48,7 @@
     {
       "execution_message": "",
       "type": "function",
-      "description": "Read recent system log entries (logread). The optional filter is a plain case-insensitive substring, NOT a regular expression - pass a single keyword such as a service name (e.g. podkop). Optional line limit, default 50, max 300.",
+      "description": "Read recent system log entries (logread). The optional filter is a plain case-insensitive substring, NOT a regular expression - pass a single keyword such as a service name (e.g. podkop). Prefer one keyword filter; only omit the filter when the user explicitly asks for the whole log. Optional line limit, default 50, max 300.",
       "properties": [
         {
           "type": "string",

@@ -111,7 +111,7 @@ server.tool("get_storage_info", {
 })
 
 server.tool("get_logs", {
-    tool_desc = "Read recent system log entries (logread). The optional filter is a plain case-insensitive substring, NOT a regular expression - pass a single keyword such as a service name (e.g. podkop). Optional line limit, default 50, max 300.",
+    tool_desc = "Read recent system log entries (logread). The optional filter is a plain case-insensitive substring, NOT a regular expression - pass a single keyword such as a service name (e.g. podkop). Prefer one keyword filter; only omit the filter when the user explicitly asks for the whole log. Optional line limit, default 50, max 300.",
     args_desc = { "Optional case-insensitive substring filter [ex: podkop]", "Optional number of lines [default 50, max 300]" },
     args = { name = "a_string", lines = "a_string" },
     call = function(args)
