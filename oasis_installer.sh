@@ -1,13 +1,17 @@
 #!/bin/sh
 set -e  # Exit immediately if a command fails
 
-OASIS_VER="${OASIS_VER:-3.2.6-r28}"
-LUCI_VER="${LUCI_VER:-3.2.6-r39}"
-TOOL_VER="${TOOL_VER:-1.1.1-r20}"
-AGENT_VER="${AGENT_VER:-1.1.0-r1}"
-RELEASE_TAG="${RELEASE_TAG:-v3.2.6}"
+OASIS_VER="${OASIS_VER:-3.2.7-r1}"
+LUCI_VER="${LUCI_VER:-3.2.7-r1}"
+TOOL_VER="${TOOL_VER:-1.1.2-r1}"
+AGENT_VER="${AGENT_VER:-1.1.1-r1}"
+RELEASE_TAG="${RELEASE_TAG:-}"
 
-BASE_URL="https://github.com/utakamo/oasis/releases/download/${RELEASE_TAG}"
+if [ -n "$RELEASE_TAG" ]; then
+  BASE_URL="https://github.com/kozhini/oasis/releases/download/${RELEASE_TAG}"
+else
+  BASE_URL="https://github.com/kozhini/oasis/releases/latest/download"
+fi
 
 OASIS_IPK="oasis_${OASIS_VER}_all.ipk"
 LUCI_IPK="luci-app-oasis_${LUCI_VER}_all.ipk"

@@ -8,8 +8,8 @@ TOOL_VER="${TOOL_VER:-}"
 AGENT_VER="${AGENT_VER:-}"
 REBOOT="${REBOOT:-}"
 
-API_URL="https://api.github.com/repos/utakamo/oasis/releases/latest"
-INSTALLATION_GUIDE_URL="https://github.com/utakamo/oasis#first-installation"
+API_URL="https://api.github.com/repos/kozhini/oasis/releases/latest"
+INSTALLATION_GUIDE_URL="https://github.com/kozhini/oasis#first-installation"
 TMP_DIR="/tmp"
 BACKUP_FILE="/tmp/oasis/backup"
 
@@ -175,7 +175,11 @@ main() {
     echo "Upgrade required."
   fi
 
-  BASE_URL="https://github.com/utakamo/oasis/releases/download/${RELEASE_TAG}"
+  if [ -n "$RELEASE_TAG" ]; then
+    BASE_URL="https://github.com/kozhini/oasis/releases/download/${RELEASE_TAG}"
+  else
+    BASE_URL="https://github.com/kozhini/oasis/releases/latest/download"
+  fi
   OASIS_IPK="oasis_${OASIS_VER}_all.ipk"
   LUCI_IPK="luci-app-oasis_${LUCI_VER}_all.ipk"
   TOOL_IPK="oasis-mod-tool_${TOOL_VER}_all.ipk"
