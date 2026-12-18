@@ -7,8 +7,10 @@
 
 > [!NOTE]
 > This is the [kozhini/oasis](https://github.com/kozhini/oasis) fork of [utakamo/oasis](https://github.com/utakamo/oasis).
-> It tracks upstream `master` and ships prebuilt packages for GL-MT6000 / ImmortalWrt 24.10.6
-> (mediatek/filogic, aarch64_cortex-a53), built by GitHub Actions.
+> It tracks upstream `master` and ships prebuilt packages built by GitHub Actions.
+> The packages are architecture-independent (Lua/JavaScript only, no kernel modules), so they
+> install on any device running OpenWrt 24.x; the only requirements are the user-space
+> dependencies from the standard feeds (Lua runtime, `lua-curl-v3`, `luci-compat`, `ucode`).
 
 
 > [!IMPORTANT]
@@ -42,7 +44,7 @@ This software provides the ability to link OpenWrt and AI. Based on user input, 
 |  Detail  |         description       |
 | :---: | :---  |
 |  OpenWrt Version Support    |   24.x   |
-|  Hardware Support |   All (prebuilt release: mediatek/filogic, aarch64_cortex-a53)  |
+|  Hardware Support |   All (packages are architecture-independent)  |
 |  Install Size |  1.44MiB  |
 
 ```
@@ -69,11 +71,11 @@ wget -O - https://raw.githubusercontent.com/kozhini/oasis/refs/heads/main/oasis_
 # 🔨Build from source (GitHub Actions)
 The prebuilt packages are produced by `.github/workflows/build.yaml`:
 **Actions → Build Oasis packages → Run workflow.**
-Inputs (defaults target GL-MT6000): `immortalwrt_version` (24.10.6), `target` (mediatek),
-`subtarget` (filogic), `arch` (aarch64_cortex-a53).
+Inputs: `immortalwrt_version` (default 24.10.6), `target` (default mediatek), `subtarget` (default filogic),
+`arch` (default aarch64_cortex-a53) — set them to match your device.
 The workflow downloads the matching ImmortalWrt SDK, builds `oasis`, `luci-app-oasis`,
-`oasis-mod-tool` and `oasis-mod-agent` from this repository, uploads them as an artifact and
-publishes a release tagged `build-YYYYMMDD-<sha>`.
+`oasis-mod-tool`, `oasis-mod-agent` and `oasis-mod-retired` from this repository, uploads them as
+an artifact and publishes a release tagged `build-YYYYMMDD-<sha>`.
 
 # 🧹Uninstall
 ```
