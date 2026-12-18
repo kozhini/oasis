@@ -1045,9 +1045,9 @@ textarea:focus-visible {
     padding: 7px 10px;
     margin: 0 0 6px;
     border-radius: 8px;
-    background: var(--warn-color-low, #fff7eb);
+    background: linear-gradient(var(--warn-color-low, #fff7eb), var(--warn-color-medium, #ffd8a8));
     border: 1px solid var(--warn-color-medium, #ffd8a8);
-    color: var(--warn-color-medium, #7a4e00);
+    color: var(--on-warn-color, #7a4e00);
 }
 
 .message .message-text .tool-call:last-child {
@@ -1056,9 +1056,9 @@ textarea:focus-visible {
 
 .message .message-text .tool-call-management {
     padding: 7px 10px;
-    background: var(--warn-color-low, #fdf2f8);
+    background: linear-gradient(var(--warn-color-low, #fdf2f8), var(--warn-color-medium, #fbcfe8));
     border-color: var(--warn-color-medium, #fbcfe8);
-    color: var(--warn-color-medium, #9d174d);
+    color: var(--on-warn-color, #9d174d);
 }
 
 .tool-call-header {
@@ -1083,13 +1083,13 @@ textarea:focus-visible {
 }
 
 .tool-call-success {
-    background: var(--success-color-low, #dcfce7);
-    color: var(--success-color-medium, #166534);
+    background: var(--success-color-high, #dcfce7);
+    color: var(--on-success-color, #166534);
 }
 
 .tool-call-failed {
-    background: var(--error-color-low, #fee2e2);
-    color: var(--error-color-medium, #991b1b);
+    background: var(--error-color-high, #fee2e2);
+    color: var(--on-error-color, #991b1b);
 }
 
 .tool-call-name,
@@ -1117,7 +1117,7 @@ textarea:focus-visible {
     padding: 8px 10px;
     border-radius: 6px;
     border: 1px solid var(--success-color-medium, #81c784);
-    background: var(--success-color-low, #f1f8f2);
+    background: var(--background-color-low, #f1f8f2);
     color: var(--text-color-high, #233b29);
     overflow-wrap: anywhere;
 }
@@ -1128,9 +1128,9 @@ textarea:focus-visible {
     padding: 6px 10px;
     margin-bottom: 6px;
     border-radius: 10px;
-    background: var(--error-color-low, #ffecec);
+    background: var(--error-color-high, #ffecec);
     border: 1px solid var(--error-color-medium, #ffb3b3);
-    color: var(--error-color-medium, #8a1f1f);
+    color: var(--on-error-color, #8a1f1f);
     font-weight: 600;
     white-space: pre-wrap;
 }
@@ -1670,9 +1670,9 @@ pre {
 }
 
 .oasis-wifi-band-badge--2g {
-  color: var(--success-color-medium, #166534);
+  color: var(--on-success-color, #166534);
   border-color: var(--success-color-medium, #86efac);
-  background: var(--success-color-low, #eaf7ef);
+  background: var(--success-color-high, #eaf7ef);
 }
 
 .oasis-wifi-band-badge--5g {
@@ -1740,7 +1740,7 @@ pre {
 
 .oasis-wifi-card--unsupported {
   border-color: var(--warn-color-medium, #e4bb65);
-  background: var(--warn-color-low, #fffaf0);
+  background: var(--background-color-low, #fffaf0);
 }
 
 .oasis-wifi-modal__status {

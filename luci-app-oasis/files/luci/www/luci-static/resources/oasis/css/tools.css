@@ -306,8 +306,8 @@ h3 {
 }
 
 .status-pill.enabled {
-    background: var(--success-color-low, #d1e7dd);
-    color: var(--success-color-medium, #0f5132);
+    background: var(--success-color-high, #d1e7dd);
+    color: var(--on-success-color, #0f5132);
 }
 
 .pill-conflict {
@@ -315,7 +315,7 @@ h3 {
     padding: 2px 8px;
     border-radius: 999px;
     background: var(--warn-color-medium, #ff4da6);
-    color: var(--background-color-high, #ffffff);
+    color: var(--on-warn-color, #ffffff);
 }
 
 .pill-script {
