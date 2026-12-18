@@ -1,0 +1,133 @@
+name: Build Oasis packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      immortalwrt_version:
+        description: "ImmortalWrt version (e.g. 24.10.6 or SNAPSHOT)"
+        type: string
+        required: true
+        default: "24.10.6"
+      target:
+        description: "Target"
+        type: string
+        required: true
+        default: "mediatek"
+      subtarget:
+        description: "Subtarget"
+        type: string
+        required: true
+        default: "filogic"
+      arch:
+        description: "Architecture"
+        type: string
+        required: true
+        default: "aarch64_cortex-a53"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: "Build for ${{ inputs.target }}/${{ inputs.subtarget }} (${{ inputs.arch }})"
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    env:
+      INPUT_VERSION: ${{ inputs.immortalwrt_version }}
+      INPUT_TARGET: ${{ inputs.target }}
+      INPUT_SUBTARGET: ${{ inputs.subtarget }}
+      INPUT_ARCH: ${{ inputs.arch }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install build dependencies
+        run: |
+          set -e -x
+          sudo apt-get update
+          sudo apt-get install -y build-essential file gawk git libncurses-dev \
+            libssl-dev python3 python3-pyelftools python3-setuptools rsync swig \
+            tar unzip zlib1g-dev zstd
+
+      - name: Download and prepare SDK
+        run: |
+          set -e -x -o pipefail
+          base_url="https://downloads.immortalwrt.org/releases/$INPUT_VERSION/targets/$INPUT_TARGET/$INPUT_SUBTARGET/"
+          if [ "$(echo "$INPUT_VERSION" | tr '[:upper:]' '[:lower:]')" = "snapshot" ]; then
+            base_url="https://downloads.immortalwrt.org/snapshots/targets/$INPUT_TARGET/$INPUT_SUBTARGET/"
+          fi
+
+          sdk_url=$(curl -s "$base_url" | grep -oP 'href="immortalwrt-sdk[^"]+\.tar\.(zst|xz|bz2|gz)"' | sed -e 's/href="//' -e 's/"$//' | head -n1) || true
+          if [ -z "$sdk_url" ]; then
+            echo "SDK file not found at $base_url"
+            exit 1
+          fi
+
+          curl -fsLO "$base_url$sdk_url"
+          tar -xf "$(basename "$sdk_url")"
+          rm -f *.tar.*
+          mv immortalwrt-sdk* openwrt
+
+      - name: Add Oasis feed and install dependencies
+        run: |
+          set -e -x -o pipefail
+          echo "src-link oasis $GITHUB_WORKSPACE" >> openwrt/feeds.conf.default
+          ./openwrt/scripts/feeds update -a
+          ./openwrt/scripts/feeds install -a
+
+      - name: Configure packages
+        run: |
+          set -e -x -o pipefail
+          cat >> openwrt/.config <<'EOF'
+          CONFIG_PACKAGE_oasis=y
+          CONFIG_PACKAGE_luci-app-oasis=y
+          CONFIG_PACKAGE_oasis-mod-tool=y
+          CONFIG_PACKAGE_oasis-mod-agent=y
+          EOF
+          make -C openwrt defconfig
+
+      - name: Build packages
+        run: |
+          set -e -x -o pipefail
+          for pkg in oasis luci-app-oasis oasis-mod-tool oasis-mod-agent; do
+            make -C openwrt "package/feeds/oasis/${pkg}/compile" -j "$(nproc)"
+          done
+
+      - name: Collect artifacts
+        id: collect
+        run: |
+          set -e -x -o pipefail
+          mkdir -p dist
+          find openwrt/bin/packages -type f \( -name '*.ipk' -o -name '*.apk' \) -path '*/oasis/*' -exec cp {} dist/ \;
+          ls -1 dist
+          for expected in oasis luci-app-oasis oasis-mod-tool oasis-mod-agent; do
+            if [ -z "$(find dist -maxdepth 1 -name "${expected}_*" -print -quit)" ]; then
+              echo "ERROR: package ${expected} not found in dist"
+              exit 1
+            fi
+          done
+          echo "tag=build-$(date +%Y%m%d)-${GITHUB_SHA:0:7}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: oasis-packages-${{ inputs.arch }}
+          path: dist/*
+          if-no-files-found: error
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.collect.outputs.tag }}
+          name: "Oasis packages for ImmortalWrt ${{ inputs.immortalwrt_version }} (${{ inputs.arch }})"
+          body: |
+            Built from commit `${{ github.sha }}`.
+            **ImmortalWrt:** ${{ inputs.immortalwrt_version }}
+            **Target:** ${{ inputs.target }}/${{ inputs.subtarget }} (${{ inputs.arch }})
+            Reboot the router after installing.
+          files: dist/*
+          prerelease: false
